@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 3: AI-Based Image Restoration | Group 10</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="section1-Multimedia Noise and Degradation.html">1. Noise & Degradation</a>
+    <a href="section2-Traditional Image Denoising.html">2. Traditional Denoising</a>
+    <a href="section3-AI-Based Image Restoration.html" class="active">3. AI Restoration</a>
+    <a href="section4-Audio Noise Reduction.html">4. Audio Denoising</a>
+    <a href="section5-Video Denoising and Restoration.html">5. Video Restoration</a>
+    <a href="section6-Restoration Quality and Applications.html">6. Quality & Apps</a>
+    <a href="resources.html">Resource Library</a>
+    <a href="contributions.html">Team Contributions</a>
+  </nav>
+
+  <main class="container">
+    <h1>Section 3: AI-Based Image Restoration</h1>
+    <p><strong>Author:</strong> 張澤宇 (Ze Yu) — Student ID: 1140309</p>
+
+    <h2>1. Core Principles: Learned Priors & Restoration Tasks</h2>
+    <p>
+      While <a href="section2-Traditional Image Denoising.html">Section 2 (Traditional Image Denoising)</a> relies on explicit mathematical assumptions such as local smoothness, AI-based image restoration uses deep neural networks trained on large datasets of paired clean and degraded images to capture complex <strong>learned priors</strong> directly from natural image statistics.
+    </p>
+    <p>
+      <strong>CNN and Transformer Architectures:</strong> Early convolutional models like <em>DnCNN</em> introduced <strong>residual learning</strong>—training the network to predict the noise residual $\hat{v} \approx y - x$ rather than reconstructing the clean image $x$ from scratch, which stabilizes gradient flow and preserves fine details. Modern architectures such as <em>SwinIR</em> and <em>Restormer</em> incorporate Vision Transformer self-attention mechanisms to model long-range spatial dependencies across the entire frame, overcoming the limited receptive field of small convolutional kernels.
+    </p>
+    <p>
+      <strong>Denoising vs. Deblurring vs. Super-Resolution:</strong> Under the general linear degradation model $y = H(x) + n$, each restoration task addresses a distinct inverse problem. <em>Denoising</em> assumes $H$ is the identity operator and isolates additive noise $n$. <em>Deblurring</em> inverts a spatial convolution kernel $H$ (such as camera motion or defocus blur) while suppressing noise amplification. <em>Super-Resolution (SR)</em> reverses both downsampling and blurring to hallucinate plausible high-frequency textures from low-resolution pixels, making SR the most ill-posed problem of the three. Evaluating whether reconstructed details are faithful or hallucinated requires the metrics covered in <a href="section6-Restoration Quality and Applications.html">Section 6 (Restoration Quality and Applications)</a>.
+    </p>
+
+    <h2>2. AI Image Restoration & Residual Learning Pipeline</h2>
+    <figure class="diagram">
+      <img src="assets/images/sec3/ai-restoration-pipeline.png" alt="AI Image Restoration and Residual Learning Pipeline">
+      <figcaption>
+        <strong>Figure 1:</strong> Student-created pipeline diagram illustrating synthetic degradation training ($y = H(x)+n$) and residual learning inference ($\hat{x} = y - \mathcal{F}(y)$) in deep denoising networks. Conceptual basis adapted from Zhang et al. (2017).
+      </figcaption>
+    </figure>
+
+    <h2>3. Classical Filtering vs. AI-Based Restoration</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Traditional Denoising (Section 2)</th>
+          <th>AI-Based Restoration (Section 3)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Prior Knowledge</strong></td>
+          <td>Handcrafted mathematical rules (smoothness, sparsity, patch similarity)</td>
+          <td>Data-driven learned priors extracted from large clean/degraded datasets</td>
+        </tr>
+        <tr>
+          <td><strong>Task Versatility</strong></td>
+          <td>Narrow (separate algorithms for noise vs. blur)</td>
+          <td>Unified backbones adaptable to denoising, deblurring, and super-resolution</td>
+        </tr>
+        <tr>
+          <td><strong>Texture Reconstruction</strong></td>
+          <td>Tends to smooth complex non-repetitive textures</td>
+          <td>Reconstructs fine edges and semantic structures accurately</td>
+        </tr>
+        <tr>
+          <td><strong>Failure Modes</strong></td>
+          <td>Over-smoothing, staircase artifacts, residual noise</td>
+          <td>Domain shift degradation, hallucinated textures under extreme noise</td>
+        </tr>
+        <tr>
+          <td><strong>Hardware & Runtime</strong></td>
+          <td>CPU/DSP friendly; deterministic latency</td>
+          <td>Requires GPU/NPU acceleration for real-time high-resolution inference</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Real-World Applications</h2>
+    <ul>
+      <li>
+        <strong>Smartphone Low-Light Computational Photography:</strong> Modern mobile Image Signal Processors (ISPs) execute lightweight convolutional denoisers on dedicated NPUs to suppress high-ISO sensor noise in night-mode photography while preserving facial and architectural detail (Zhang et al., 2017; Zamir et al., 2022).
+      </li>
+      <li>
+        <strong>Archival Film & Legacy Media Remastering:</strong> Media restoration workflows deploy pretrained Transformer-based restoration models (such as SwinIR) to jointly remove analog film grain, mild motion blur, and compression artifacts while upscaling standard-definition archives to 4K (Liang et al., 2021).
+      </li>
+    </ul>
+
+    <h2>5. Curated External Resources</h2>
+    <ol>
+      <li>
+        <strong>Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising (DnCNN)</strong> — Kai Zhang, Wangmeng Zuo, Yunjin Chen, Deyu Meng, and Lei Zhang (<em>IEEE Transactions on Image Processing</em>, Journal Article, 2017). DOI: <a href="https://doi.org/10.1109/TIP.2017.2662206" target="_blank" rel="noopener">10.1109/TIP.2017.2662206</a>.
+        <br><em>Concept & Value:</em> Foundational paper demonstrating how residual learning combined with batch normalization enables a single CNN to handle blind Gaussian denoising across multiple noise levels.
+      </li>
+      <li>
+        <strong>SwinIR: Image Restoration Using Swin Transformer</strong> — Jingyun Liang, Jiezhang Cao, Guolei Sun, Kai Zhang, Luc Van Gool, and Radu Timofte (<em>IEEE/CVF International Conference on Computer Vision Workshops [ICCVW]</em>, Conference Paper, 2021). DOI: <a href="https://doi.org/10.1109/ICCVW54120.2021.00210" target="_blank" rel="noopener">10.1109/ICCVW54120.2021.00210</a>.
+        <br><em>Concept & Value:</em> Bridges CNNs and Transformers by applying shifted-window self-attention to image denoising, JPEG artifact reduction, and super-resolution with fewer parameters than pure CNN baselines.
+      </li>
+      <li>
+        <strong>Restormer: Efficient Transformer for High-Resolution Image Restoration</strong> — Syed Waqas Zamir, Aditya Arora, Salman Khan, Munawar Hayat, Fahad Shahbaz Khan, and Ming-Hsuan Yang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper, 2022). DOI: <a href="https://doi.org/10.1109/CVPR52688.2022.00564" target="_blank" rel="noopener">10.1109/CVPR52688.2022.00564</a>.
+        <br><em>Concept & Value:</em> Explains how multi-head attention across feature channels (rather than spatial patches) makes Transformer restoration computationally feasible for high-resolution images.
+      </li>
+      <li>
+        <strong>Official SwinIR Model & Benchmark Repository</strong> — Jingyun Liang et al. (GitHub Official Research Repository, 2021–2024). URL: <a href="https://github.com/JingyunLiang/SwinIR" target="_blank" rel="noopener">https://github.com/JingyunLiang/SwinIR</a>.
+        <br><em>Concept & Value:</em> Provides pretrained model weights, visual comparison benchmarks, and standardized evaluation scripts across denoising, deblurring, and super-resolution tasks.
+      </li>
+      <li>
+        <strong>KAIR: Image Restoration Toolbox (PyTorch)</strong> — Kai Zhang (GitHub Official Implementation Repository, 2020–2024). URL: <a href="https://github.com/cszn/KAIR" target="_blank" rel="noopener">https://github.com/cszn/KAIR</a>.
+        <br><em>Concept & Value:</em> Consolidates reproducible PyTorch implementations of DnCNN, FFDNet, and SwinIR, helping students inspect training degradation pipelines and model architectures.
+      </li>
+    </ol>
+
+    <section class="meta-box">
+      <h3>Learning Reflection & Claim Verification</h3>
+      <ul>
+        <li>
+          <strong>Key Learning Points:</strong> Framing image restoration as residual learning significantly improves training stability because noise distributions are statistically simpler and more uniform than full natural image structures. Furthermore, shifting from local convolutions to Transformer attention allows networks to aggregate non-local context similar to classical NLM, but with learned feature representations.
+        </li>
+        <li>
+          <strong>Limitation / Misconception:</strong> AI restoration models are often assumed to universally outperform classical filters; however, models trained purely on synthetic additive white Gaussian noise suffer severe performance drops on real-world sensor noise (domain shift) and may hallucinate false textures in critical domains like medical imaging.
+        </li>
+        <li>
+          <strong>Verified Claim:</strong> Predicting the residual noise mapping $\mathcal{R}(y) \approx v$ rather than the clean image directly accelerates convergence and achieves higher PSNR across blind noise levels when paired with batch normalization (verified in Zhang et al., 2017, Section III-B).
+        </li>
+      </ul>
+      <h3>AI and Source Use Statement</h3>
+      <p>
+        Generative AI (Gemini) was used to structure the technical comparison between CNN and Transformer restoration pipelines, refine English clarity, and format the HTML layout. All architectural concepts, equations, and academic DOIs/repositories were verified directly against the original IEEE/CVF publications and official GitHub repositories by 張澤宇 (1140309).
+      </p>
+    </section>
+  </main>
+
+  <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
+</body>
+</html>
