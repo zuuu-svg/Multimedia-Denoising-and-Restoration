@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Section 2: Traditional Image Denoising | Group 10</title>
+  <title>Section X: [Page Title] | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <nav class="navbar">
     <a href="index.html">Home</a>
     <a href="section1-Multimedia Noise and Degradation.html">1. Noise & Degradation</a>
-    <a href="section2-Traditional Image Denoising.html" class="active">2. Traditional Denoising</a>
-    <a href="section3-AI-Based Image Restoration.html">3. AI Restoration</a>
+    <a href="section2-Traditional Image Denoising.html">2. Traditional Denoising</a>
+    <a href="section3-AI-Based Image Restoration.html" class="active">3. AI Restoration</a>
     <a href="section4-Audio Noise Reduction.html">4. Audio Denoising</a>
     <a href="section5-Video Denoising and Restoration.html">5. Video Restoration</a>
     <a href="section6-Restoration Quality and Applications.html">6. Quality & Apps</a>
@@ -20,129 +20,84 @@
   </nav>
 
   <main class="container">
-    <h1>Section 2: Traditional Image Denoising</h1>
-    <p><strong>Author:</strong> 張澤宇 (Ze Yu) — Student ID: 1140309</p>
+    <h1>Section 5 : Video Denoising and Restoration</h1>
+    <p><strong>Author:</strong> 陳柏叡 STUDENT ID:1140311</p>
 
-    <h2>1. Core Principles: Smoothing vs. Detail Retention</h2>
-    <p>
-      Traditional image denoising relies on handcrafted spatial filters to suppress random sensor fluctuations introduced during image acquisition, which are categorized in <a href="section1-Multimedia Noise and Degradation.html">Section 1 (Multimedia Noise and Degradation)</a>. The fundamental engineering challenge in classical filtering is balancing <strong>noise suppression</strong> against <strong>edge and texture preservation</strong>.
-    </p>
-    <p>
-      <strong>Linear Spatial Filters:</strong> Mean filtering replaces each pixel with the unweighted average of its local neighborhood, effectively reducing additive white Gaussian noise (AWGN) at the cost of severe edge blurring. Gaussian filtering improves upon this by assigning weights according to a 2D Gaussian distribution based on spatial distance, reducing ringing artifacts while still smoothing high-frequency boundaries indiscriminately.
-    </p>
-    <p>
-      <strong>Non-Linear & Edge-Preserving Filters:</strong> Median filtering sorts pixel intensities inside a sliding window and selects the middle value. Because extreme outliers do not skew the median, it removes impulse noise (such as salt-and-pepper noise) without blurring sharp step edges. To preserve edges under Gaussian noise, <em>bilateral filtering</em> combines spatial closeness with photometric similarity, preventing pixel averaging across high-contrast boundaries. Finally, <em>Non-Local Means (NLM)</em> expands beyond local neighborhoods by searching across a wider region for structurally similar image patches and computing a similarity-weighted average, retaining repetitive fine textures that local filters erase. When noise becomes too severe for fixed mathematical kernels, data-driven models in <a href="section3-AI-Based Image Restoration.html">Section 3 (AI-Based Image Restoration)</a> provide stronger reconstruction priors.
-    </p>
+    <h2>1. Core Technical Explanation</h2>
+    <p>[Write 300-450 words explaining core concepts in your own words. Include at least two contextual links to teammates' pages, e.g., see <a href="section1-noise.html">Section 1</a> for noise models.]</p>
 
-    <h2>2. Spatial Filtering Workflow & Mechanism</h2>
+    <h2>2. Technical Diagram</h2>
     <figure class="diagram">
-      <img src="assets/images/sec2/spatial-filtering-diagram.png" alt="Comparison of Mean, Median, and Bilateral Filtering Kernels">
-      <figcaption>
-        <strong>Figure 1:</strong> Student-created illustration contrasting local spatial averaging (Gaussian), rank-order outlier rejection (Median), and intensity-aware edge stopping (Bilateral) across a noisy step edge. Conceptual basis adapted from Tomasi & Manduchi (1998).
-      </figcaption>
+      <img src="assets/images/secX/diagram.png" alt="Technical Diagram">
+      <figcaption>Figure 1: [Student-created diagram description and source credit].</figcaption>
     </figure>
 
-    <h2>3. Comparison of Traditional Image Denoising Methods</h2>
+    <h2>3. Structured Comparison</h2>
     <table>
       <thead>
         <tr>
-          <th>Method</th>
-          <th>Filter Type</th>
-          <th>Primary Target Noise</th>
-          <th>Edge & Texture Retention</th>
-          <th>Computational Cost</th>
+          <th>Method / Aspect</th>
+          <th>Mechanism</th>
+          <th>Strengths</th>
+          <th>Limitations</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Mean Filter</strong></td>
-          <td>Linear (Spatial)</td>
-          <td>Weak Gaussian noise</td>
-          <td>Poor (blurs edges uniformly)</td>
-          <td>Very Low ($O(1)$ via integral image)</td>
-        </tr>
-        <tr>
-          <td><strong>Gaussian Filter</strong></td>
-          <td>Linear (Spatial)</td>
-          <td>Additive Gaussian noise</td>
-          <td>Low (smoother roll-off than mean)</td>
-          <td>Low (separable 1D kernels)</td>
-        </tr>
-        <tr>
-          <td><strong>Median Filter</strong></td>
-          <td>Non-linear (Order-statistic)</td>
-          <td>Impulse / Salt-and-pepper noise</td>
-          <td>Moderate-High (preserves step edges)</td>
-          <td>Low-Moderate (requires sorting)</td>
-        </tr>
-        <tr>
-          <td><strong>Bilateral Filter</strong></td>
-          <td>Non-linear (Edge-preserving)</td>
-          <td>Gaussian noise with sharp edges</td>
-          <td>High for strong edges; loses fine texture</td>
-          <td>Moderate-High (non-separable weights)</td>
-        </tr>
-        <tr>
-          <td><strong>Non-Local Means</strong></td>
-          <td>Non-linear (Patch-based)</td>
-          <td>Stationary Gaussian noise</td>
-          <td>Very High (preserves repetitive textures)</td>
-          <td>High (patch-to-patch search)</td>
+          <td>[Item 1]</td>
+          <td>[...]</td>
+          <td>[...]</td>
+          <td>[...]</td>
         </tr>
       </tbody>
     </table>
 
     <h2>4. Real-World Applications</h2>
     <ul>
-      <li>
-        <strong>Medical Ultrasound & Low-Dose CT Preprocessing:</strong> Clinical imaging systems apply bilateral and modified Non-Local Means filters to suppress multiplicative speckle and quantum noise while keeping anatomical tissue boundaries sharp for diagnosis (Buades et al., 2005; Gonzalez & Woods, 2018).
-      </li>
-      <li>
-        <strong>Embedded Industrial Automated Optical Inspection (AOI):</strong> High-speed manufacturing cameras use hardware-accelerated $3 \times 3$ median and Gaussian filters on FPGAs to strip sensor impulse noise before running Canny edge detection for circuit board defect inspection (OpenCV Documentation).
-      </li>
+      <li><strong>Application 1:</strong> [Specific case supported by citation].</li>
+      <li><strong>Application 2:</strong> [Specific case supported by citation].</li>
     </ul>
 
-    <h2>5. Curated External Resources</h2>
+    <h2>5. Curated External Resources (At Least 5)</h2>
     <ol>
       <li>
-        <strong>Bilateral Filtering for Gray and Color Images</strong> — Carlo Tomasi and Roberto Manduchi (<em>IEEE International Conference on Computer Vision [ICCV]</em>, Conference Paper, 1998). DOI: <a href="https://doi.org/10.1109/ICCV.1998.710815" target="_blank" rel="noopener">10.1109/ICCV.1998.710815</a>.
+        <strong>1.Using Conditional Video Compressors for Image Restoration </strong> — Yi-Hsin Chen; Yen-Kuan Ho; Ting-Han Lin; Wen-Hsiao Peng; Ching-Chun Huang (<em> 2024 33rd Wireless and Optical Communications Conference (WOCC)</em>, Conference Paper, 2024). 
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/10786066" target="_blank" rel="noopener">DOI: 10.1109/WOCC61718.2024.10786066</a>.
+        <br><em>Concept & Value:</em> 
+      </li>
+      <li>
+        <strong>2.Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion </strong> — Jin-Hwan Kim; Jae-Young Sim; Chang-Su Kim (<em> IEEE Transactions on Image Processing </em>( Volume: 24, Issue: 9, September 2015)). 
+        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank" rel="noopener">DOI: 10.1109/WOCC61718.2024.10786066</a>.
+        <br><em>Concept & Value:</em>
+      </li>
+      <li>
+        <strong>3.Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</strong> — Yuqing Liu; Xinfeng Zhang; Shanshe Wang; Siwei Ma; Wen Gao (<em>2021 IEEE International Conference on Multimedia and Expo (ICME)</em>)
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9879156" target="_blank" rel="noopener">DOI: 10.1109/ICME51207.2021.9428121</a>.
+        <br><em>Concept & Value:</em> 
+      </li>
+      <li>
+        <strong>4.BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment</strong> — Kelvin C.K. Chan; Shangchen Zhou; Xiangyu Xu; Chen Change Loy(<em> 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>) 
+        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank" rel="noopener">DOI: 10.1109/CVPR52688.2022.00588</a>.
         <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for understanding mathematically how bilateral filtering stops smoothing across object edges.
       </li>
       <li>
-        <strong>A Non-Local Algorithm for Image Denoising</strong> — Antoni Buades, Bartomeu Coll, and Jean-Michel Morel (<em>IEEE Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper, 2005). DOI: <a href="https://doi.org/10.1109/CVPR.2005.38" target="_blank" rel="noopener">10.1109/CVPR.2005.38</a>.
-        <br><em>Concept & Value:</em> Introduces patch-based self-similarity (NLM) and method-noise analysis; ideal for learners comparing local pixel windows against non-local patch matching.
+        <strong>5.Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion</strong> — Matteo Maggioni; Yibin Huang; Cheng Li; Shuai Xiao; Zhongqian Fu; Fenglong Song(<em> 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>)
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9578436" target="_blank" rel="noopener">DOI: 10.1109/CVPR46437.2021.00347</a>.
+        <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for understanding mathematically how bilateral filtering stops smoothing across object edges.
       </li>
-      <li>
-        <strong>Image Denoising by Sparse 3-D Transform-Domain Collaborative Filtering (BM3D)</strong> — Kostadin Dabov, Alessandro Foi, Vladimir Katkovnik, and Karen Egiazarian (<em>IEEE Transactions on Image Processing</em>, Journal Article, 2007). DOI: <a href="https://doi.org/10.1109/TIP.2007.901238" target="_blank" rel="noopener">10.1109/TIP.2007.901238</a>.
-        <br><em>Concept & Value:</em> Represents the pinnacle of classical non-deep-learning denoising by grouping similar 2D patches into 3D arrays for collaborative shrinkage.
-      </li>
-      <li>
-        <strong>OpenCV Documentation: Smoothing Images</strong> — OpenCV Team (Official Technical Reference, Continuous Release). URL: <a href="https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html</a>.
-        <br><em>Concept & Value:</em> Provides concise equations, kernel definitions, and Python API implementations (<code>blur</code>, <code>GaussianBlur</code>, <code>medianBlur</code>, <code>bilateralFilter</code>) for practical comparison.
-      </li>
-      <li>
-        <strong>Scikit-image User Guide: Denoising a Picture</strong> — Scikit-image Development Team (Official Tutorial, Continuous Release). URL: <a href="https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html" target="_blank" rel="noopener">https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html</a>.
-        <br><em>Concept & Value:</em> Demonstrates visual side-by-side outputs and parameter sensitivity for bilateral, total variation, and wavelet denoisers on standardized test images.
-      </li>
+    <ol>
+      <li><strong>[Title]</strong> — [Author/Org], [Resource Type, Year]. URL/DOI: <a href="#" target="_blank">[Link]</a>. <em>Concept supported & why read:</em> [Annotation].</li>
     </ol>
 
     <section class="meta-box">
-      <h3>Learning Reflection & Claim Verification</h3>
+      <h3>Learning Reflection & Verification (100-150 Words)</h3>
       <ul>
-        <li>
-          <strong>Key Learning Points:</strong> No single classical filter handles all degradations. Linear filters assume Gaussian noise and sacrifice high-frequency edges, whereas non-linear filters exploit rank statistics (median) or intensity/patch similarity (bilateral, NLM) to preserve structural boundaries.
-        </li>
-        <li>
-          <strong>Common Misconception:</strong> A frequent misconception is that increasing filter kernel size always improves image clarity; in practice, oversized kernels introduce over-smoothing ("cartoonish" texture loss) and dramatically increase runtime in patch-based methods.
-        </li>
-        <li>
-          <strong>Verified Claim:</strong> Unlike Gaussian filtering, which weights pixels solely by Euclidean spatial distance, bilateral filtering multiplies a spatial Gaussian kernel by a photometric range kernel, preventing cross-edge blurring when intensity differences exceed the range parameter $\sigma_r$ (verified in Tomasi & Manduchi, 1998, Section 2).
-        </li>
+        <li><strong>Key Learning Points:</strong> [...]</li>
+        <li><strong>Limitation / Misconception:</strong> [...]</li>
+        <li><strong>Verified Claim:</strong> [...]</li>
       </ul>
       <h3>AI and Source Use Statement</h3>
-      <p>
-        Generative AI (Gemini) was used to organize the HTML page structure, refine academic English phrasing, and format the comparative summary table. All technical definitions, algorithmic distinctions, and DOIs/URLs were independently verified against the cited IEEE papers and official OpenCV/scikit-image documentation by 張澤宇 (1140309).
-      </p>
+      <p>[Describe which AI tools were used and how all technical claims and links were verified against primary sources.]</p>
     </section>
   </main>
 
