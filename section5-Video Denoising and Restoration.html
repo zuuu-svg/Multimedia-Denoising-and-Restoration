@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Section X: [Page Title] | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
   <nav class="navbar">
     <a href="index.html">Home</a>
@@ -24,7 +26,29 @@
     <p><strong>Author:</strong> 陳柏叡 STUDENT ID:1140311</p>
 
     <h2>1. Core Technical Explanation</h2>
-    <p>[Write 300-450 words explaining core concepts in your own words. Include at least two contextual links to teammates' pages, e.g., see <a href="section1-noise.html">Section 1</a> for noise models.]</p>
+    <p>修照片只要看「單一張畫面」，但修影片最難的地方在於：要把前後幾幀（畫面）的線索合在一起看，要把雜訊修乾淨、讓整體畫面流暢不閃爍，同時又不能因為物體在動而把畫面弄糊或出現殘影。
+      如果每一幀都分開修，前後畫面的亮度或細節很容易微幅跳動，看起來就會一閃一閃的（Flicker）；但如果直接把前後畫面疊在一起平均，移動中的人或車就會出現重影。
+
+      1. 空間處理 vs. 時間處理：畫面內與跨畫面的合作
+      空間處理（Spatial Processing）： 專注在「單一畫面內部」，負責看清楚物體的邊緣、紋理和細節，避免修圖時把線條修糊。
+
+      時間處理（Temporal Processing）： 負責「串連前後畫面」，利用連續畫面之間高度相似的特性（時間相關性，Temporal
+      Correlation）互相幫忙。因為隨機雜訊每一幀出現的位置都不同，但真正的物體細節每一幀都在，只要把前後畫面對齊再一起判斷，就能把雜訊濾掉、同時維持前後畫面的穩定一致（Consistency）。
+
+      2. 從傳統方法到 AI 修復：五篇代表論文的做法
+      傳統數學拆解（低秩與結構規律）： 傳統修復靠的是明確的數學假設。例如 Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix
+      Completion 把影片拆成「穩定的背景」和「會亂飛的雨絲／雪花」，利用兩者在時間上的規律差異把雨雪分離出來；而 Spatial-Temporal Correlation Learning for Real-Time
+      Video Deinterlacing 則是針對舊式交錯掃描影片，同時參考同畫面的上下線條與前後畫面的變化，快速補齊缺失的掃描線。
+
+      運動對齊與長距離傳遞： 物體在動時，必須先「對準位置（Motion Alignment）」才能合併資訊。BasicVSR++ 先用光流（Optical
+      Flow）預測物體移動的方向，再讓網路把前後畫面的特徵精準對齊、雙向來回傳遞資訊，讓很遠之前的畫面細節也能幫上忙，同時減少誤差越傳越歪的問題。
+
+      多階段循環融合（兼顧速度與穩定）： Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion
+      不會每次都從頭重算所有畫面，而是像接力賽一樣把上一幀整理好的記憶（隱藏狀態）傳給下一幀，並分階段慢慢修細節，在運算速度快的前提下讓前後畫面更連貫。
+
+      借用影片壓縮的經驗： Using Conditional Video Compressors for Image Restoration
+      則是直接借用「視訊壓縮器」原本就會分析前後畫面差異與壓縮失真的能力，把它當作輔助線索來幫助影像還原得更自然。<a href="section1-noise.html">Section 1</a> for noise
+      models.]</p>
 
     <h2>2. Technical Diagram</h2>
     <figure class="diagram">
@@ -54,53 +78,80 @@
 
     <h2>4. Real-World Applications</h2>
     <ul>
-      <li><strong>Application 1:</strong>Low-Light & Adverse-Weather Traffic Monitoring: Roadside traffic cameras and vehicle dashcams rely on spatio-temporal fusion and motion alignment to suppress high-ISO sensor noise, rain/snow streaks, and frame flicker while keeping moving vehicles and pedestrians sharp across frames (Kim et al., 2015; Maggioni et al., 2021).</li>
-      <li><strong>Application 2:</strong>Archival Film & Vintage Footage Stabilization: Post-production restoration tools apply neural atlas filtering and deformable spatiotemporal attention to remove uneven exposure flicker, analog tape noise, and frame-to-frame jitter while keeping scene textures temporally coherent (Wang et al., 2019; Lei et al., 2023).</li>
+      <li><strong>Application 1:</strong>Low-Light & Adverse-Weather Traffic Monitoring: Roadside traffic cameras and
+        vehicle dashcams rely on spatio-temporal fusion and motion alignment to suppress high-ISO sensor noise,
+        rain/snow streaks, and frame flicker while keeping moving vehicles and pedestrians sharp across frames (Kim et
+        al., 2015; Maggioni et al., 2021).</li>
+      <li><strong>Application 2:</strong>Archival Film & Vintage Footage Stabilization: Post-production restoration
+        tools apply neural atlas filtering and deformable spatiotemporal attention to remove uneven exposure flicker,
+        analog tape noise, and frame-to-frame jitter while keeping scene textures temporally coherent (Wang et al.,
+        2019; Lei et al., 2023).</li>
     </ul>
 
     <h2>5. Curated External Resources (At Least 5)</h2>
     <ol>
       <li>
-        <strong>1.Using Conditional Video Compressors for Image Restoration </strong> — Yi-Hsin Chen; Yen-Kuan Ho; Ting-Han Lin; Wen-Hsiao Peng; Ching-Chun Huang (<em> 2024 33rd Wireless and Optical Communications Conference (WOCC)</em>, Conference Paper, 2024). 
-        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/10786066" target="_blank" rel="noopener">10.1109/WOCC61718.2024.10786066</a>.
-        <br><em>Concept & Value:</em> 
-      </li>
-      <li>
-        <strong>2.Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion </strong> — Jin-Hwan Kim; Jae-Young Sim; Chang-Su Kim (<em> IEEE Transactions on Image Processing </em>( Volume: 24, Issue: 9, September 2015)). 
-        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank" rel="noopener">10.1109/WOCC61718.2024.10786066</a>.
+        <strong>1.Using Conditional Video Compressors for Image Restoration </strong> — Yi-Hsin Chen; Yen-Kuan Ho;
+        Ting-Han Lin; Wen-Hsiao Peng; Ching-Chun Huang (<em> 2024 33rd Wireless and Optical Communications Conference
+          (WOCC)</em>, Conference Paper, 2024).
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/10786066" target="_blank"
+          rel="noopener">10.1109/WOCC61718.2024.10786066</a>.
         <br><em>Concept & Value:</em>
       </li>
       <li>
-        <strong>3.Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</strong> — Yuqing Liu; Xinfeng Zhang; Shanshe Wang; Siwei Ma; Wen Gao (<em>2021 IEEE International Conference on Multimedia and Expo (ICME)</em>)
-        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9879156" target="_blank" rel="noopener">10.1109/ICME51207.2021.9428121</a>.
-        <br><em>Concept & Value:</em> 
+        <strong>2.Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion </strong> —
+        Jin-Hwan Kim; Jae-Young Sim; Chang-Su Kim (<em> IEEE Transactions on Image Processing </em>( Volume: 24, Issue:
+        9, September 2015)).
+        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank"
+          rel="noopener">10.1109/TIP.2015.2428933</a>.
+        <br><em>Concept & Value:</em>
       </li>
       <li>
-        <strong>4.BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment</strong> — Kelvin C.K. Chan; Shangchen Zhou; Xiangyu Xu; Chen Change Loy(<em> 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>) 
-        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank" rel="noopener">10.1109/CVPR52688.2022.00588</a>.
-        <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for understanding mathematically how bilateral filtering stops smoothing across object edges.
+        <strong>3.Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</strong> — Yuqing Liu; Xinfeng
+        Zhang; Shanshe Wang; Siwei Ma; Wen Gao (<em>2021 IEEE International Conference on Multimedia and Expo
+          (ICME)</em>)
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9879156" target="_blank"
+          rel="noopener">10.1109/ICME51207.2021.9428121</a>.
+        <br><em>Concept & Value:</em>
       </li>
       <li>
-        <strong>5.Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion</strong> — Matteo Maggioni; Yibin Huang; Cheng Li; Shuai Xiao; Zhongqian Fu; Fenglong Song(<em> 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>)
-        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9578436" target="_blank" rel="noopener">10.1109/CVPR46437.2021.00347</a>.
-        <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for understanding mathematically how bilateral filtering stops smoothing across object edges.
+        <strong>4.BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment</strong> — Kelvin
+        C.K. Chan; Shangchen Zhou; Xiangyu Xu; Chen Change Loy(<em> 2022 IEEE/CVF Conference on Computer Vision and
+          Pattern Recognition (CVPR)</em>)
+        DOI: <a href="https://ieeexplore.ieee.org/document/10786066" target="_blank"
+          rel="noopener">10.1109/CVPR52688.2022.00588</a>.
+        <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for
+        understanding mathematically how bilateral filtering stops smoothing across object edges.
       </li>
-    <ol>
-      <li><strong>[Title]</strong> — [Author/Org], [Resource Type, Year]. URL/DOI: <a href="#" target="_blank">[Link]</a>. <em>Concept supported & why read:</em> [Annotation].</li>
-    </ol>
+      <li>
+        <strong>5.Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion</strong> — Matteo
+        Maggioni; Yibin Huang; Cheng Li; Shuai Xiao; Zhongqian Fu; Fenglong Song(<em> 2021 IEEE/CVF Conference on
+          Computer Vision and Pattern Recognition (CVPR)</em>)
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9578436" target="_blank"
+          rel="noopener">10.1109/CVPR46437.2021.00347</a>.
+        <br><em>Concept & Value:</em> Primary foundational paper introducing range-plus-domain weighting; essential for
+        understanding mathematically how bilateral filtering stops smoothing across object edges.
+      </li>
+      <ol>
+        <li><strong>[Title]</strong> — [Author/Org], [Resource Type, Year]. URL/DOI: <a href="#"
+            target="_blank">[Link]</a>. <em>Concept supported & why read:</em> [Annotation].</li>
+      </ol>
 
-    <section class="meta-box">
-      <h3>Learning Reflection & Verification (100-150 Words)</h3>
-      <ul>
-        <li><strong>Key Learning Points:</strong> [...]</li>
-        <li><strong>Limitation / Misconception:</strong> [...]</li>
-        <li><strong>Verified Claim:</strong> [...]</li>
-      </ul>
-      <h3>AI and Source Use Statement</h3>
-      <p>[Describe which AI tools were used and how all technical claims and links were verified against primary sources.]</p>
-    </section>
+      <section class="meta-box">
+        <h3>Learning Reflection & Verification (100-150 Words)</h3>
+        <ul>
+          <li><strong>Key Learning Points:</strong> [...]</li>
+          <li><strong>Limitation / Misconception:</strong> [...]</li>
+          <li><strong>Verified Claim:</strong> [...]</li>
+        </ul>
+        <h3>AI and Source Use Statement</h3>
+        <p>[Describe which AI tools were used and how all technical claims and links were verified against primary
+          sources.]</p>
+      </section>
   </main>
 
   <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
 </body>
+
+</html>
 </html>
