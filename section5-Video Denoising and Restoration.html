@@ -26,23 +26,22 @@
     <p><strong>Author:</strong> 陳柏叡 STUDENT ID:1140311</p>
 
     <h2>1. Core Technical Explanation</h2>
-    <p>修照片只要看「單一張畫面」，但修影片最難的地方在於：要把前後幾幀（畫面）的線索合在一起看，要把雜訊修乾淨、讓整體畫面流暢不閃爍，同時又不能因為物體在動而把畫面弄糊或出現殘影。
-      如果每一幀都分開修，前後畫面的亮度或細節很容易微幅跳動，看起來就會一閃一閃的（Flicker）；但如果直接把前後畫面疊在一起平均，移動中的人或車就會出現重影[cite: 27]。</p>
+    <p>Restoring a single photo only requires examining one frame, whereas video restoration must combine cues across consecutive frames to suppress noise and keep motion smooth without flickering or ghosting. Processing each frame independently often causes subtle brightness or detail shifts that appear as flicker, while naive frame averaging creates ghosting or motion blur on moving objects.</p>
 
-    <p><strong>1. 空間處理 vs. 時間處理：畫面內與跨畫面的合作</strong><br>
-      <strong>空間處理（Spatial Processing）：</strong>專注在「單一畫面內部」，負責看清楚物體的邊緣、紋理和細節，避免修圖時把線條修糊[cite: 1, 35]。<br>
-      <strong>時間處理（Temporal Processing）：</strong>負責「串連前後畫面」，利用連續畫面之間高度相似的特性（時間相關性，Temporal Correlation）互相幫忙。因為隨機雜訊每一幀出現的位置都不同，但真正的物體細節每一幀都在，只要把前後畫面對齊再一起判斷，就能把雜訊濾掉、同時維持前後畫面的穩定一致（Consistency）[cite: 7, 27, 36]。</p>
+    <p><strong>1. Spatial Processing vs. Temporal Processing: Intra-Frame and Cross-Frame Collaboration</strong><br>
+      <strong>Spatial Processing:</strong> Focuses within a single frame to preserve object edges, textures, and fine structures without over-smoothing sharp lines.<br>
+      <strong>Temporal Processing:</strong> Links adjacent frames by exploiting temporal correlation across sequences. Because random noise varies across frames while true scene structures persist, aligning frames and jointly evaluating them reduces noise and improves temporal consistency.</p>
 
-    <p><strong>2. 從傳統方法到 AI 修復：五篇代表論文的做法</strong><br>
-      <strong>傳統數學拆解與稀疏／低秩建模：</strong>傳統修復靠的是明確的數學與物理假設。例如 <em>Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion</em> 先以光流對齊前後幀取得初始雨雪差異圖，透過稀疏表示與 SVM 篩除離群值，再利用期望最大化（EM）低秩矩陣補全填補雨雪遮擋像素；而 <em>Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</em> 則針對交錯掃描影片，在同一幀的上、下場（Field）之間同時考量空間結構與相鄰時刻的時間相關性，搭配可變形卷積與通道注意力（CA）即時還原缺失掃描線[cite: 1, 7, 9, 10]（可參考 <a href="section1-Multimedia Noise and Degradation.html">Section 1</a> 的雜訊與退化模型）。<br>
-      <strong>運動對齊與長距離傳遞：</strong>物體在動時，必須先「對準位置」才能合併資訊。<em>BasicVSR++</em> 提出二階網格傳遞（Second-Order Grid Propagation）與光流引導可變形對齊（Flow-Guided Deformable Alignment），以光流作為基準偏移量並學習殘差偏移，讓特徵能跨幀雙向重複精煉、取用更遠幀的資訊，減少遮擋與邊緣模糊[cite: 20, 21, 22, 23]（本論文主要聚焦於影片超解析度與延伸至壓縮增強、真實場景退化）。<br>
-      <strong>多階段循環融合（兼顧速度與穩定）：</strong><em>Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion（EMVD）</em> 在可學習且可逆的色彩與頻率轉換域中運作，依序透過遞迴時間融合（FCNN）、空間去雜訊（DCNN）與時空細節精煉（RCNN）處理原始 Bayer 影片，以低計算量在行動裝置晶片上達成即時去雜訊[cite: 35, 36, 37, 42]。<br>
-      <strong>借用條件式視訊壓縮器的經驗：</strong><em>Using Conditional Video Compressors for Image Restoration</em> 借鏡條件式變分自編碼器（CVAE）視訊壓縮架構（如 DCVC-TCM）與階層式內容／核心潛在變數（Content &amp; Kernel Latents），將低品質影像作為條件端到端最大化條件證據下界（ELBO），應用於去模糊與去雜訊等復原任務[cite: 30, 31, 32, 33]。</p>
+    <p><strong>2. From Classical Methods to AI Restoration: Five Representative Papers</strong><br>
+      <strong>Classical Mathematical Modeling and Low-Rank / Sparse Priors:</strong> Classical methods rely on explicit signal and optimization models. <em>Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion</em> warps neighboring frames via optical flow and graph cuts to form an initial rain/snow map, refines it using sparse representation and a support vector machine (SVM) to reject outliers, and fills occluded pixels via expectation-maximization (EM) low-rank matrix completion. Meanwhile, <em>Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</em> exploits spatial and temporal correlations jointly between upper and lower fields within a frame, using deformable convolution and channel attention (CA) to reconstruct missing scan lines in real time (see <a href="section1-Multimedia Noise and Degradation.html">Section 1</a> for noise and degradation models).<br>
+      <strong>Motion Alignment and Long-Range Propagation:</strong> When objects move, features must be aligned before aggregation. <em>BasicVSR++</em> introduces second-order grid propagation and flow-guided deformable alignment, using optical flow as base offsets with learned residual offsets so features are refined bidirectionally across distant frames with fewer occlusion and edge-blur artifacts (primarily evaluated on video super-resolution and extended to compressed and real-world degradations).<br>
+      <strong>Multi-Stage Recurrent Fusion (Balancing Speed and Stability):</strong> <em>Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion (EMVD)</em> operates in a learned, invertible color-and-frequency transform domain, cascading recurrent temporal fusion (FCNN), spatial denoising (DCNN), and spatio-temporal detail refinement (RCNN) on raw Bayer video to achieve low-complexity, real-time denoising on mobile hardware.<br>
+      <strong>Adapting Conditional Video Compressors:</strong> <em>Using Conditional Video Compressors for Image Restoration</em> adapts a conditional variational autoencoder (CVAE) video compression backbone (such as DCVC-TCM) with hierarchical content and kernel latents, conditioning on the low-quality image to optimize the conditional evidence lower bound (ELBO) end-to-end for deblurring and denoising.</p>
 
     <h2>2. Technical Diagram</h2>
     <figure class="diagram">
       <img src="assets/images/sec5/diagram.png" alt="Video Denoising and Restoration Spatio-Temporal Pipeline Diagram">
-      <figcaption>Figure 1: 影片去雜訊與修復時空處理架構示意圖（整合跨幀對齊／遞迴融合、空間細節保留與後處理／精煉流程；概念綜合自 Kim et al., 2015；Liu et al., 2021；Chan et al., 2022；Maggioni et al., 2021；Chen et al., 2024）。</figcaption>
+      <figcaption>Figure 1: Spatio-temporal video denoising and restoration pipeline integrating cross-frame alignment or recurrent fusion, spatial detail preservation, and post-processing or refinement (synthesized from Kim et al., 2015; Liu et al., 2021; Chan et al., 2022; Maggioni et al., 2021; Chen et al., 2024).</figcaption>
     </figure>
 
     <h2>3. Structured Comparison</h2>
@@ -58,33 +57,33 @@
       <tbody>
         <tr>
           <td>Video Deraining &amp; Desnowing (Kim et al., 2015)</td>
-          <td>光流雙向補償與圖割合成混合對齊幀求初始雨雪圖；稀疏編碼＋SVM 濾除離群值後，以 EM 低秩矩陣補全修復像素，並對平滑區塊做時空加權平滑[cite: 7, 9, 10, 12, 13]。</td>
-          <td>可處理動態攝影機與物體運動，能區分垂直雨雪條紋與雜訊離群值，並可延伸至立體視訊視差去雨雪[cite: 7, 9, 11, 14]。</td>
-          <td>大雨或相鄰幀同處亦有重度雨雪時補全效果受限；稀疏表示與區塊比對計算時間較長[cite: 15, 19]。</td>
+          <td>Computes an initial rain map from optical-flow warped frames and graph-cut hybrid warping, refines streaks via sparse coding and SVM outlier removal, applies EM low-rank matrix completion, and smooths low-texture blocks temporally.</td>
+          <td>Handles camera and object motion, separates directional rain/snow streaks from outliers, and extends to stereo disparity deraining.</td>
+          <td>Struggles under heavy rain or snow when neighboring frames also contain severe streaks; sparse coding and block matching require substantial runtime.</td>
         </tr>
         <tr>
           <td>Real-Time Video Deinterlacing (Liu et al., 2021)</td>
-          <td>將交錯幀拆為上下場輸入網路，經可變形卷積對齊、通道注意力殘差區塊（CA-ResBlock）特徵映射與重建模組還原缺失場[cite: 2, 3]。</td>
-          <td>單幀耦合上下場即可兼顧空間與相鄰時間相關性，避免多幀緩衝延遲，在低至中解析度具備即時推論速度與高 PSNR[cite: 2, 3, 4, 5]。</td>
-          <td>隨解析度提高，可變形卷積內插運算時間增加；高度細緻紋理受微小運動補償影響較明顯[cite: 4]。</td>
+          <td>Splits an interlaced frame into upper and lower fields and processes them through deformable convolution alignment, channel-attention residual blocks (CA-ResBlock), and a restoration module.</td>
+          <td>Jointly models spatial and adjacent-frame temporal correlation from a single interlaced frame without multi-frame buffer delay, achieving real-time speed at lower/medium resolutions and strong PSNR.</td>
+          <td>Deformable interpolation increases runtime at higher resolutions, and fine textures are sensitive to small motion-compensation errors.</td>
         </tr>
         <tr>
           <td>BasicVSR++ (Chan et al., 2022)</td>
-          <td>採用二階網格傳遞（Second-Order Grid Propagation）雙向重複傳遞特徵，並以光流引導可變形對齊（Flow-Guided Deformable Alignment）學習殘差偏移[cite: 20, 22, 23]。</td>
-          <td>有效利用遠距離幀與遮擋區域資訊，時間轉換較平順、邊緣更清晰，在 VSR 與壓縮增強表現優異且參數量低於 EDVR／VSR-Tran[cite: 21, 24, 25, 27]。</td>
-          <td>主要針對超解析度與壓縮／真實退化 VSR 設計，輸入退化極為嚴重時效能仍會下降[cite: 20, 21, 27]。</td>
+          <td>Uses second-order grid propagation for repeated bidirectional feature refinement and flow-guided deformable alignment that predicts residual offsets atop optical flow.</td>
+          <td>Aggregates information across distant frames and occluded regions, produces smoother temporal transitions and sharper edges, and outperforms EDVR and VSR-Tran with fewer parameters in VSR and compression enhancement.</td>
+          <td>Focused on video super-resolution and compressed/real-world VSR degradations, with performance degrading under severe inputs.</td>
         </tr>
         <tr>
           <td>EMVD (Maggioni et al., 2021)</td>
-          <td>以可學習且可逆的色彩與頻率轉換降維解相關，依序執行遞迴融合（FCNN）、去雜訊（DCNN）與細節精煉（RCNN），並注入雜訊變異數[cite: 35, 37, 38, 39]。</td>
-          <td>計算量極低（如 5.38 GFLOPs）與記憶體占用少，可在行動裝置 SoC 達成 720p 30fps 即時去雜訊並保留高頻細節[cite: 35, 42]。</td>
-          <td>依賴感測器雜訊參數（射擊與讀取雜訊變異數）估計，移除變異數輸入會造成明顯 PSNR 下降[cite: 36, 40]。</td>
+          <td>Decorrelates raw data via learnable, invertible color and frequency transforms, then runs recurrent temporal fusion (FCNN), denoising (DCNN), and detail refinement (RCNN) conditioned on noise variance.</td>
+          <td>Very low complexity (e.g., 5.38 GFLOPs) and small memory footprint, achieving 720p 30fps real-time denoising on a mobile SoC while preserving high-frequency detail.</td>
+          <td>Relies on sensor shot/read noise variance parameters; removing variance inputs causes a notable PSNR drop.</td>
         </tr>
         <tr>
           <td>Conditional Video Compressors for Restoration (Chen et al., 2024)</td>
-          <td>借鏡 CVAE 視訊壓縮架構（TCM 或 Restormer 骨幹），以低品質影像條件化編碼器、先驗與解碼器，結合內容與核心潛在變數端到端最佳化 ELBO[cite: 30, 31, 32, 33]。</td>
-          <td>避免 VQ-VAE 碼簿訓練與兩階段訓練限制，在去模糊與去雜訊的客觀（PSNR/SSIM）與感知指標（LPIPS/DISTS/FID）皆具競爭力[cite: 30, 31, 33, 34]。</td>
-          <td>在單一影像去模糊與去雜訊實驗驗證為主，超參數權衡會影響訓練重建與推論取樣結果[cite: 33, 34]。</td>
+          <td>Adapts a CVAE video compression architecture (TCM or Restormer backbone) with content and kernel latents, conditioning encoder, prior, and decoder on the low-quality image to optimize ELBO end-to-end.</td>
+          <td>Avoids VQ-VAE codebook issues and two-stage training limits, achieving competitive PSNR/SSIM and perceptual metrics (LPIPS, DISTS, FID) on deblurring and denoising.</td>
+          <td>Evaluated primarily on single-image deblurring and denoising; loss-balancing hyperparameters trade off reconstruction and prior sampling quality.</td>
         </tr>
       </tbody>
     </table>
@@ -94,11 +93,11 @@
       <li><strong>Application 1:</strong> Low-Light &amp; Adverse-Weather Traffic Monitoring: Roadside traffic cameras and
         vehicle dashcams rely on spatio-temporal fusion and motion alignment to suppress high-ISO sensor noise,
         rain/snow streaks, and frame flicker while keeping moving vehicles and pedestrians sharp across frames (Kim et
-        al., 2015; Maggioni et al., 2021)[cite: 7, 35].</li>
+        al., 2015; Maggioni et al., 2021).</li>
       <li><strong>Application 2:</strong> Archival Film &amp; Vintage Footage Stabilization: Post-production restoration
         tools apply neural atlas filtering and deformable spatiotemporal attention to remove uneven exposure flicker,
         analog tape noise, and frame-to-frame jitter while keeping scene textures temporally coherent (Wang et al.,
-        2019; Lei et al., 2023)[cite: 20, 27].</li>
+        2019; Lei et al., 2023).</li>
     </ul>
 
     <h2>5. Curated External Resources (At Least 5)</h2>
@@ -109,7 +108,7 @@
           (WOCC)</em>, Conference Paper, 2024).
         DOI: <a href="https://ieeexplore.ieee.org/abstract/document/10786066" target="_blank"
           rel="noopener">10.1109/WOCC61718.2024.10786066</a>.
-        <br><em>Concept &amp; Value:</em> 探討將條件式視訊壓縮（CVAE）架構引入影像復原，透過低品質影像條件化與內容／核心潛在變數修正先驗取樣誤差，適合理解生成式條件建模在去模糊與去雜訊的應用[cite: 30, 31, 32, 33]。
+        <br><em>Concept &amp; Value:</em> Adapts a conditional video compression CVAE framework to image restoration using low-quality image conditioning and content/kernel latents to reduce prior-sampling mismatch in deblurring and denoising.
       </li>
       <li>
         <strong>Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion</strong> —
@@ -117,7 +116,7 @@
         pp. 2658–2670, September 2015).
         DOI: <a href="https://ieeexplore.ieee.org/abstract/document/7101234" target="_blank"
           rel="noopener">10.1109/TIP.2015.2428933</a>.
-        <br><em>Concept &amp; Value:</em> 展現傳統訊號與最佳化方法如何結合光流補償、稀疏表示／SVM 離群值過濾與 EM 低秩矩陣補全移除動態雨雪條紋，並延伸至立體視訊[cite: 7, 9, 10, 12, 14]。
+        <br><em>Concept &amp; Value:</em> Demonstrates classical motion-compensated rain/snow detection, sparse-coding and SVM outlier filtering, and EM low-rank matrix completion for monocular and stereo video restoration.
       </li>
       <li>
         <strong>Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</strong> — Yuqing Liu, Xinfeng
@@ -125,9 +124,42 @@
           (ICME)</em>, Conference Paper, 2021).
         DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9428121" target="_blank"
           rel="noopener">10.1109/ICME51207.2021.9428121</a>.
-        <br><em>Concept &amp; Value:</em> 針對交錯掃描影片提出結合可變形對齊與通道注意力的單幀上下場時空相關學習，說明如何在低延遲與即時條件下減少鋸齒與畫面抖動[cite: 1, 2, 3, 4]。
+        <br><em>Concept &amp; Value:</em> Explores intra-frame spatial and temporal correlation between interlaced fields using deformable alignment and channel attention to suppress jaggies and jitter in real time.
       </li>
       <li>
         <strong>BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment</strong> — Kelvin
         C.K. Chan, Shangchen Zhou, Xiangyu Xu, and Chen Change Loy (<em>2022 IEEE/CVF Conference on Computer Vision and
-          Pattern Recognition (CVPR)</em>, pp. 5962–5971,
+          Pattern Recognition (CVPR)</em>, pp. 5962–5971, 2022).
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9879156" target="_blank"
+          rel="noopener">10.1109/CVPR52688.2022.00588</a>.
+        <br><em>Concept &amp; Value:</em> Introduces second-order grid propagation and flow-guided deformable alignment to improve long-range temporal aggregation, occlusion handling, and frame-to-frame consistency.
+      </li>
+      <li>
+        <strong>Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion</strong> — Matteo
+        Maggioni, Yibin Huang, Cheng Li, Shuai Xiao, Zhongqian Fu, and Fenglong Song (<em>2021 IEEE/CVF Conference on
+          Computer Vision and Pattern Recognition (CVPR)</em>, pp. 3465–3474, 2021).
+        DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9578436" target="_blank"
+          rel="noopener">10.1109/CVPR46437.2021.00347</a>.
+        <br><em>Concept &amp; Value:</em> Combines invertible color and frequency transforms with recurrent temporal fusion, denoising, and refinement to achieve high-ISO video denoising at low complexity and mobile real-time speed.
+      </li>
+    </ol>
+
+    <section class="meta-box">
+      <h3>Learning Reflection &amp; Verification (100-150 Words)</h3>
+      <ul>
+        <li><strong>Key Learning Points:</strong> Video restoration relies on temporal correlation to reduce noise and flicker while using motion alignment, recurrent states, or hierarchical latents to avoid ghosting and detail loss across classical low-rank completion, real-time deinterlacing, second-order grid propagation, multi-stage recurrent denoising, and conditional video-codec restoration.</li>
+        <li><strong>Limitation / Misconception:</strong> Optical flow or simple multi-frame averaging is not a universal fix because flow estimation can struggle under occlusion or severe degradation, and heavy rain/snow or extreme degradations still limit recovery.</li>
+        <li><strong>Verified Claim:</strong> Across the five papers, EMVD runs 720p denoising in 36 ms (~30 fps) at 5.38 GFLOPs on a Huawei P40 Pro, BasicVSR++ reaches 32.39 dB on REDS4 with 7.3M parameters, and Kim et al. achieve 37.77 dB average PSNR across nine synthetic rainy sequences.</li>
+      </ul>
+      <h3>AI and Source Use Statement</h3>
+      <p>This page was drafted with AI assistance and verified against the five provided IEEE papers—checking methodology details, reported experimental figures, and DOI links—to ensure technical accuracy and consistency across sections.</p>
+    </section>
+  </main>
+
+  <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
+</body>
+
+</html>
+```[cite: 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42]
+
+
