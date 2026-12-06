@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Section X: [Page Title] | Group 10</title>
+  <title>Section 4: Audio Noise Reduction | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
     <a href="index.html">Home</a>
     <a href="section1-Multimedia Noise and Degradation.html">1. Noise & Degradation</a>
     <a href="section2-Traditional Image Denoising.html">2. Traditional Denoising</a>
-    <a href="section3-AI-Based Image Restoration.html" class="active">3. AI Restoration</a>
-    <a href="section4-Audio Noise Reduction.html">4. Audio Denoising</a>
+    <a href="section3-AI-Based Image Restoration.html">3. AI Restoration</a>
+    <a href="section4-Audio Noise Reduction.html" class="active">4. Audio Denoising</a>
     <a href="section5-Video Denoising and Restoration.html">5. Video Restoration</a>
     <a href="section6-Restoration Quality and Applications.html">6. Quality & Apps</a>
     <a href="resources.html">Resource Library</a>
@@ -20,16 +20,28 @@
   </nav>
 
   <main class="container">
-    <h1>Section X: [Page Title]</h1>
-    <p><strong>Author:</strong> [黄榆翔] ([1140335])</p>
+    <h1>Section 4: Audio Noise Reduction</h1>
+    <p><strong>Author:</strong> 黃榆翔 (1140335) &nbsp;|&nbsp; <strong>Section ownership:</strong> Topic #2 (Multimedia Denoising and Restoration), Section 4</p>
 
     <h2>1. Core Technical Explanation</h2>
-    <p>[Write 300-450 words explaining core concepts in your own words. Include at least two contextual links to teammates' pages, e.g., see <a href="section1-noise.html">Section 1</a> for noise models.]</p>
+    <p>Audio noise reduction lowers unwanted sound (hiss, hum, fan or street noise) while keeping the wanted signal, usually speech, intact. Most methods assume the additive model <em>x(t) = s(t) + n(t)</em>: the microphone records clean signal plus noise. <a href="section1-Multimedia Noise and Degradation.html">Section 1</a> describes where such noise comes from and why steady (stationary) noise such as hiss is far easier to model than changing (non-stationary) noise such as a passing car; that distinction decides which method below is suitable.</p>
+
+    <p><strong>Time–frequency representation.</strong> A raw waveform makes speech and noise hard to separate, so the signal is cut into short, overlapping, windowed frames and each frame is Fourier-transformed (the short-time Fourier transform, STFT). The result is a spectrogram <em>X(t, f)</em> showing how much energy each frequency carries in each frame, so noise can be estimated and attenuated bin by bin.</p>
+
+    <p><strong>Spectral subtraction</strong> (Boll, 1979) estimates the noise magnitude spectrum from frames without speech, subtracts it from every frame, reuses the noisy phase, and rebuilds the waveform with the inverse STFT. It is cheap and works well on stationary noise, but an inaccurate noise estimate leaves audible residual noise.</p>
+
+    <p><strong>Wiener-type filtering</strong> expresses the same idea as a gain between 0 and 1 for each bin, computed from the estimated signal-to-noise ratio (SNR): speech-dominated bins pass almost unchanged, noise-dominated bins are attenuated. The MMSE short-time spectral amplitude estimator (Ephraim &amp; Malah, 1984) refines this with a statistical model, and Scalart &amp; Filho (1996) reported that estimating the a priori SNR gave the best subjective results in their comparison.</p>
+
+    <p><strong>Noise gating</strong> works in the time domain: when the level falls below a threshold, the signal is muted or attenuated. It cleans the pauses but cannot remove noise that overlaps speech, so it is typically applied after spectral noise reduction.</p>
+
+    <p><strong>Neural speech enhancement</strong> replaces hand-tuned estimators with a learned model. RNNoise (Valin, 2018) uses a small recurrent network to predict gains for a few perceptual frequency bands, plus a pitch filter that attenuates noise between voice harmonics, and runs in real time. This mirrors the “learned prior” idea that <a href="section3-AI-Based Image Restoration.html">Section 3</a> explains for images: both replace fixed formulas with patterns learned from data.</p>
+
+    <p>Finally, “better” has to be measured: noise reduction usually adds some distortion, so <a href="section6-Restoration Quality and Applications.html">Section 6</a> is the place to see how audio quality measures balance removed noise against damaged speech.</p>
 
     <h2>2. Technical Diagram</h2>
     <figure class="diagram">
-      <img src="assets/images/secX/diagram.png" alt="Technical Diagram">
-      <figcaption>Figure 1: [Student-created diagram description and source credit].</figcaption>
+      <img src="assets/images/sec4/diagram.svg" alt="Workflow diagram: noisy input, framing and STFT, magnitude and phase split, gain from a noise estimate applied to the magnitude, inverse STFT with the noisy phase, enhanced output, and an optional noise gate.">
+      <figcaption>Figure 1: Frequency-domain audio enhancement workflow with three interchangeable gain rules. Original diagram created by the author; the processing structure follows Boll (1979) and Valin (2018), and the noise-gate step follows the Audacity manual (see Resources 1, 4 and 7).</figcaption>
     </figure>
 
     <h2>3. Structured Comparison</h2>
@@ -44,34 +56,65 @@
       </thead>
       <tbody>
         <tr>
-          <td>[Item 1]</td>
-          <td>[...]</td>
-          <td>[...]</td>
-          <td>[...]</td>
+          <td>Spectral subtraction</td>
+          <td>Subtracts a noise magnitude spectrum, measured during non-speech frames, from each frame's spectrum (Boll, 1979).</td>
+          <td>Computationally efficient; suppresses stationary noise (Boll, 1979).</td>
+          <td>Needs speech/non-speech detection; leaves residual noise that requires extra processing (Boll, 1979).</td>
+        </tr>
+        <tr>
+          <td>Wiener-type filtering</td>
+          <td>Applies a per-bin gain derived from the estimated (a priori) SNR (Scalart &amp; Filho, 1996).</td>
+          <td>Gain follows the local SNR; a priori SNR estimation gave the best subjective results in the authors' comparison (Scalart &amp; Filho, 1996).</td>
+          <td>Quality depends on how well noise and SNR are estimated; single-microphone, frequency-domain setting.</td>
+        </tr>
+        <tr>
+          <td>MMSE-STSA estimator</td>
+          <td>Estimates speech spectral amplitude optimally under a Gaussian model of speech and noise; combines it with the noisy phase (Ephraim &amp; Malah, 1984).</td>
+          <td>Significant noise reduction with colorless residual noise at roughly the complexity of comparable systems (Ephraim &amp; Malah, 1984).</td>
+          <td>Relies on statistical assumptions (independent Gaussian components) that real noise may violate.</td>
+        </tr>
+        <tr>
+          <td>Noise gate</td>
+          <td>Attenuates or mutes audio whose level is below a threshold; can follow noise reduction to quiet the silent parts (Audacity manual).</td>
+          <td>Very simple and fast; effective in pauses between phrases.</td>
+          <td>Does nothing for noise that overlaps speech; a poorly set threshold can cut quiet speech.</td>
+        </tr>
+        <tr>
+          <td>Neural enhancement (RNNoise)</td>
+          <td>An RNN estimates critical-band gains; a pitch filter removes noise between harmonics (Valin, 2018).</td>
+          <td>Real-time at 48 kHz on a low-power processor; quality above a traditional MMSE spectral estimator in the author's tests (Valin, 2018).</td>
+          <td>Needs training data; focused on speech, so results on other noise or sound types are not guaranteed.</td>
         </tr>
       </tbody>
     </table>
 
     <h2>4. Real-World Applications</h2>
     <ul>
-      <li><strong>Application 1:</strong> [Specific case supported by citation].</li>
-      <li><strong>Application 2:</strong> [Specific case supported by citation].</li>
+      <li><strong>Speech communication and recognition front-end:</strong> Because spectral subtraction resynthesizes a waveform, Boll (1979) states it can serve as a pre-processor for narrow-band voice communication, speech recognition, and speaker authentication systems (Resource 1).</li>
+      <li><strong>Digitizing and restoring analog recordings:</strong> The Audacity manual's tape-digitization workflow uses Noise Reduction with a noise profile taken from a lead-in section containing only noise, before the music begins (Resources 6 and 7).</li>
+      <li><strong>Real-time video conferencing:</strong> Valin (2018) designs RNNoise specifically for real-time applications such as video conferencing, with complexity low enough for a low-power processor (Resources 4 and 5).</li>
     </ul>
 
-    <h2>5. Curated External Resources (At Least 5)</h2>
+    <h2>5. Curated External Resources</h2>
     <ol>
-      <li><strong>[Title]</strong> — [Author/Org], [Resource Type, Year]. URL/DOI: <a href="#" target="_blank">[Link]</a>. <em>Concept supported & why read:</em> [Annotation].</li>
+      <li><strong>Suppression of Acoustic Noise in Speech Using Spectral Subtraction</strong> — S. F. Boll, journal article (IEEE Trans. Acoustics, Speech, and Signal Processing, vol. 27, no. 2, pp. 113–120), 1979. URL/DOI: <a href="https://doi.org/10.1109/TASSP.1979.1163209" target="_blank" rel="noopener">https://doi.org/10.1109/TASSP.1979.1163209</a>. <em>Concept supported &amp; why read:</em> The original spectral subtraction paper (noise estimated in non-speech frames, subtracted, noisy phase reused). Read the abstract and Section II to see the estimator the classic methods build on.</li>
+      <li><strong>Speech Enhancement Using a Minimum Mean-Square Error Short-Time Spectral Amplitude Estimator</strong> — Y. Ephraim and D. Malah, journal article (IEEE Trans. ASSP, vol. 32, no. 6, pp. 1109–1121), 1984. URL/DOI: <a href="https://doi.org/10.1109/TASSP.1984.1164453" target="_blank" rel="noopener">https://doi.org/10.1109/TASSP.1984.1164453</a>. <em>Concept supported &amp; why read:</em> Statistical speech enhancement compared against Wiener filtering and spectral subtraction; read it to understand why gain-based estimators leave less artificial residual noise.</li>
+      <li><strong>Speech Enhancement Based on A Priori Signal to Noise Estimation</strong> — P. Scalart and J. Vieira Filho, conference paper (IEEE ICASSP 1996, vol. 2, pp. 629–632), 1996. URL/DOI: <a href="https://doi.org/10.1109/ICASSP.1996.543199" target="_blank" rel="noopener">https://doi.org/10.1109/ICASSP.1996.543199</a>. <em>Concept supported &amp; why read:</em> Wiener-type frequency-domain noise reduction using a priori SNR; a short paper that explains how the gain is chosen.</li>
+      <li><strong>A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement</strong> — J.-M. Valin (Mozilla), conference paper (IEEE MMSP 2018; arXiv:1709.08243), 2018. URL/DOI: <a href="https://doi.org/10.48550/arXiv.1709.08243" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1709.08243</a>. <em>Concept supported &amp; why read:</em> Neural speech enhancement that predicts band gains and keeps classic DSP blocks; a clear block diagram connects the modern approach to the classical gain-based methods above.</li>
+      <li><strong>RNNoise interactive demo</strong> — J.-M. Valin, online audio demo (year not stated on the page). URL: <a href="https://people.xiph.org/~jm/demo/rnnoise/" target="_blank" rel="noopener">https://people.xiph.org/~jm/demo/rnnoise/</a>. <em>Concept supported &amp; why read:</em> Lets you hear noisy and denoised speech (e.g. fan noise) so you can judge what the neural method does and its remaining artifacts.</li>
+      <li><strong>Noise Reduction (Audacity Manual)</strong> — Audacity Team, software documentation (online manual), accessed December 2026. URL: <a href="https://manual.audacityteam.org/man/noise_reduction.html" target="_blank" rel="noopener">https://manual.audacityteam.org/man/noise_reduction.html</a>. <em>Concept supported &amp; why read:</em> Practical noise-profile workflow (select noise-only audio, get profile, apply); useful for trying spectral-style noise reduction yourself and for its note that reducing noise usually causes some distortion.</li>
+      <li><strong>Alternative Noise Reduction Techniques (Audacity Manual)</strong> — Audacity Team, software documentation (online manual), accessed December 2026. URL: <a href="https://manual.audacityteam.org/man/alternative_noise_reduction_techniques.html" target="_blank" rel="noopener">https://manual.audacityteam.org/man/alternative_noise_reduction_techniques.html</a>. <em>Concept supported &amp; why read:</em> Shows where a notch filter and a noise gate fit around the main noise reduction effect, which clarifies when gating is appropriate.</li>
     </ol>
 
     <section class="meta-box">
-      <h3>Learning Reflection & Verification (100-150 Words)</h3>
+      <h3>Learning Reflection &amp; Verification</h3>
       <ul>
-        <li><strong>Key Learning Points:</strong> [...]</li>
-        <li><strong>Limitation / Misconception:</strong> [...]</li>
-        <li><strong>Verified Claim:</strong> [...]</li>
+        <li><strong>Key Learning Points:</strong> Most audio denoising follows one pattern: move to the STFT domain, estimate the noise, compute a gain for each time–frequency bin, apply it, and resynthesize. Spectral subtraction, Wiener-type filters, and neural networks differ mainly in how that gain is calculated, while a noise gate works separately in the time domain.</li>
+        <li><strong>Limitation / Misconception:</strong> Removing more noise is not automatically better. The Audacity manual notes that noise reduction usually causes some distortion, and classical methods assume the noise is fairly steady, so non-stationary noise such as speech from other people is much harder.</li>
+        <li><strong>Verified Claim:</strong> Spectral subtraction subtracts a noise spectrum estimated during non-speech activity. Verified in the abstract and Section II of Boll (1979), IEEE Trans. ASSP 27(2), pp. 113–120, DOI 10.1109/TASSP.1979.1163209.</li>
       </ul>
       <h3>AI and Source Use Statement</h3>
-      <p>[Describe which AI tools were used and how all technical claims and links were verified against primary sources.]</p>
+      <p>I used Claude (Anthropic) to suggest an outline and candidate sources, to help draft the text and diagram, and to improve English wording. AI output was not treated as a source. I checked the bibliographic details, DOIs, and links of all seven resources against the publisher, arXiv, or official documentation pages, and checked each technical claim against the cited paper's abstract or text before keeping it.</p>
     </section>
   </main>
 
