@@ -48,42 +48,65 @@
     <table>
       <thead>
         <tr>
-          <th>Method / Aspect</th>
-          <th>Mechanism</th>
-          <th>Strengths</th>
-          <th>Limitations</th>
+          <th>Method &amp; Paradigm</th>
+          <th>Target Task &amp; Input</th>
+          <th>How It Works (Step-by-Step Mechanism)</th>
+          <th>Key Strengths</th>
+          <th>Main Limitations</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Video Deraining &amp; Desnowing (Kim et al., 2015)</td>
-          <td>Computes an initial rain map from optical-flow warped frames and graph-cut hybrid warping, refines streaks via sparse coding and SVM outlier removal, applies EM low-rank matrix completion, and smooths low-texture blocks temporally.</td>
-          <td>Handles camera and object motion, separates directional rain/snow streaks from outliers, and extends to stereo disparity deraining.</td>
-          <td>Struggles under heavy rain or snow when neighboring frames also contain severe streaks; sparse coding and block matching require substantial runtime.</td>
+          <td><strong>Video Deraining &amp; Desnowing</strong><br>(Kim et al., 2015)<br><em>Classical Model-Based</em></td>
+          <td>Removing falling rain streaks and snowflakes from standard or stereo video sequences.</td>
+          <td>
+            <strong>1. Motion Warping:</strong> Aligns nearby frames using optical flow and graph cuts to spot moving streaks.<br>
+            <strong>2. Outlier Filtering:</strong> Uses sparse coding and an SVM classifier to separate real rain/snow from moving scene edges.<br>
+            <strong>3. Hole Filling:</strong> Reconstructs blocked background pixels via low-rank matrix completion (EM algorithm) and smooths flat areas.
+          </td>
+          <td>Handles both camera shake and moving objects effectively; avoids blurring real object edges; extends naturally to 3D stereo videos.</td>
+          <td>Fails when heavy rain/snow blocks the same background across consecutive frames; iterative optimization is too slow for real-time use.</td>
         </tr>
         <tr>
-          <td>Real-Time Video Deinterlacing (Liu et al., 2021)</td>
-          <td>Splits an interlaced frame into upper and lower fields and processes them through deformable convolution alignment, channel-attention residual blocks (CA-ResBlock), and a restoration module.</td>
-          <td>Jointly models spatial and adjacent-frame temporal correlation from a single interlaced frame without multi-frame buffer delay, achieving real-time speed at lower/medium resolutions and strong PSNR.</td>
-          <td>Deformable interpolation increases runtime at higher resolutions, and fine textures are sensitive to small motion-compensation errors.</td>
+          <td><strong>Real-Time Video Deinterlacing</strong><br>(Liu et al., 2021)<br><em>Lightweight Deep Learning</em></td>
+          <td>Converting interlaced video (alternating odd/even scan lines) into smooth progressive frames.</td>
+          <td>
+            <strong>1. Field Splitting:</strong> Separates a single interlaced frame into upper (odd) and lower (even) line fields.<br>
+            <strong>2. Motion Alignment:</strong> Uses deformable convolutions to align shifting objects between the two fields.<br>
+            <strong>3. Line Reconstruction:</strong> Applies channel-attention residual blocks (CA-ResBlock) to fill in missing scan lines instantly.
+          </td>
+          <td>Extracts both spatial and temporal cues from a single frame without multi-frame buffer lag; runs in real time with high visual sharpness.</td>
+          <td>Computation slows down on high-resolution (e.g., 4K) video; fine repeating patterns can still show artifacts if motion estimation slips.</td>
         </tr>
         <tr>
-          <td>BasicVSR++ (Chan et al., 2022)</td>
-          <td>Uses second-order grid propagation for repeated bidirectional feature refinement and flow-guided deformable alignment that predicts residual offsets atop optical flow.</td>
-          <td>Aggregates information across distant frames and occluded regions, produces smoother temporal transitions and sharper edges, and outperforms EDVR and VSR-Tran with fewer parameters in VSR and compression enhancement.</td>
-          <td>Focused on video super-resolution and compressed/real-world VSR degradations, with performance degrading under severe inputs.</td>
+          <td><strong>BasicVSR++</strong><br>(Chan et al., 2022)<br><em>Bidirectional Recurrent Network</em></td>
+          <td>Video super-resolution (upscaling) and restoring compressed or degraded video sequences.</td>
+          <td>
+            <strong>1. Guided Alignment:</strong> Estimates rough motion via optical flow, then refines pixel offsets using deformable convolutions.<br>
+            <strong>2. Second-Order Grid Propagation:</strong> Passes image features forward and backward across multiple time steps repeatedly so distant frames share details.
+          </td>
+          <td>Recovers details hidden by temporary occlusion; prevents frame-to-frame flicker; achieves higher accuracy with fewer parameters than earlier heavy networks.</td>
+          <td>Primarily optimized for super-resolution and compression artifacts; quality drops under extreme blur or heavy sensor noise.</td>
         </tr>
         <tr>
-          <td>EMVD (Maggioni et al., 2021)</td>
-          <td>Decorrelates raw data via learnable, invertible color and frequency transforms, then runs recurrent temporal fusion (FCNN), denoising (DCNN), and detail refinement (RCNN) conditioned on noise variance.</td>
-          <td>Very low complexity (e.g., 5.38 GFLOPs) and small memory footprint, achieving 720p 30fps real-time denoising on a mobile SoC while preserving high-frequency detail.</td>
-          <td>Relies on sensor shot/read noise variance parameters; removing variance inputs causes a notable PSNR drop.</td>
+          <td><strong>EMVD</strong><br>(Maggioni et al., 2021)<br><em>Efficient Multi-Stage Fusion</em></td>
+          <td>Real-time high-ISO video denoising directly on raw camera sensor (Bayer) footage.</td>
+          <td>
+            <strong>1. Transform Domain:</strong> Converts raw pixels into an invertible color-and-frequency space to separate noise from structure.<br>
+            <strong>2. Three-Stage Cascade:</strong> Runs recurrent temporal fusion (FCNN) to blend past frames, spatial denoising (DCNN) to clean textures, and refinement (RCNN) to restore sharp details.
+          </td>
+          <td>Ultra-low compute cost (5.38 GFLOPs) and tiny memory footprint; runs 720p at 30 fps live on mobile phone chips without losing fine textures.</td>
+          <td>Depends on accurate camera sensor noise parameters (shot/read noise variance); performance degrades sharply if noise levels are unknown.</td>
         </tr>
         <tr>
-          <td>Conditional Video Compressors for Restoration (Chen et al., 2024)</td>
-          <td>Adapts a CVAE video compression architecture (TCM or Restormer backbone) with content and kernel latents, conditioning encoder, prior, and decoder on the low-quality image to optimize ELBO end-to-end.</td>
-          <td>Avoids VQ-VAE codebook issues and two-stage training limits, achieving competitive PSNR/SSIM and perceptual metrics (LPIPS, DISTS, FID) on deblurring and denoising.</td>
-          <td>Evaluated primarily on single-image deblurring and denoising; loss-balancing hyperparameters trade off reconstruction and prior sampling quality.</td>
+          <td><strong>Conditional Video Compressors</strong><br>(Chen et al., 2024)<br><em>Generative Latent Restoration</em></td>
+          <td>Image and frame restoration (motion deblurring and denoising) using a video codec backbone.</td>
+          <td>
+            <strong>1. Codec Adaptation:</strong> Repurposes a conditional VAE video compression model (DCVC-TCM / Restormer) into a restoration network.<br>
+            <strong>2. Dual-Latent Encoding:</strong> Splits features into "content" and "blur/noise kernel" latent variables conditioned on the degraded input to rebuild a clean image end-to-end.
+          </td>
+          <td>Eliminates unstable two-stage training and codebook collapse seen in VQ-VAE models; produces crisp, natural textures (strong LPIPS/FID scores).</td>
+          <td>Validated mainly on single-frame deblurring and denoising rather than long multi-frame streams; requires careful tuning between sharpness and pixel accuracy.</td>
         </tr>
       </tbody>
     </table>
