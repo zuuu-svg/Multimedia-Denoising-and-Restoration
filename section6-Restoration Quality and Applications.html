@@ -52,8 +52,8 @@
         </defs>
         <!-- Top Input Box -->
         <rect x="60" y="15" width="700" height="58" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-        <text x="410" y="38" text-anchor="middle" font-weight="bold" font-size="14" fill="#0c4a6e">Real-World Degraded Signals (Blind &amp; Multi-Modal Inputs)</text>
-        <text x="410" y="58" text-anchor="middle" font-size="12" fill="#0369a1">Visual: Low-res, haze, low-light, compression  |  Audio: 7 distortions (noise, reverb, packet loss, wind), 8&ndash;48 kHz</text>
+        <text x="410" y="37" text-anchor="middle" font-weight="bold" font-size="14" fill="#0c4a6e">Real-World Degraded Signals (Blind &amp; Multi-Modal Inputs)</text>
+        <text x="410" y="57" text-anchor="middle" font-size="10.5" fill="#0369a1">Visual: Low-res, haze, low-light, compression  |  Audio: 7 distortions (noise, reverb, packet loss, wind), 8&ndash;48 kHz</text>
 
         <line x1="410" y1="73" x2="410" y2="103" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
 
@@ -63,18 +63,18 @@
 
         <rect x="85" y="138" width="305" height="58" rx="6" fill="#ffffff" stroke="#64748b"/>
         <text x="237" y="158" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#1e293b">Discriminative / Regression Path</text>
-        <text x="237" y="176" text-anchor="middle" font-size="11.5" fill="#475569">BSRNN (Speech) &bull; DMSR &amp; 4D LUT (Edge Vision)</text>
-        <text x="237" y="190" text-anchor="middle" font-size="11" fill="#64748b">Preserves structural &amp; linguistic fidelity</text>
+        <text x="237" y="176" text-anchor="middle" font-size="11" fill="#475569">BSRNN (Speech) &bull; DMSR &amp; 4D LUT (Edge Vision)</text>
+        <text x="237" y="190" text-anchor="middle" font-size="10.5" fill="#64748b">Preserves structural &amp; linguistic fidelity</text>
 
         <text x="410" y="172" text-anchor="middle" font-weight="bold" font-size="18" fill="#0284c7">+</text>
 
         <rect x="430" y="138" width="305" height="58" rx="6" fill="#ffffff" stroke="#64748b"/>
         <text x="582" y="158" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#1e293b">Generative Prior Path</text>
-        <text x="582" y="176" text-anchor="middle" font-size="11.5" fill="#475569">FlowSE (Speech) &bull; PASD / Diffusion SR (Vision)</text>
-        <text x="582" y="190" text-anchor="middle" font-size="11" fill="#64748b">Synthesizes natural textures (may exceed Ref x)</text>
+        <text x="582" y="176" text-anchor="middle" font-size="11" fill="#475569">FlowSE (Speech) &bull; PASD / Diffusion SR (Vision)</text>
+        <text x="582" y="190" text-anchor="middle" font-size="10.5" fill="#64748b">Synthesizes natural textures (may exceed Ref x)</text>
 
         <line x1="410" y1="210" x2="410" y2="242" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
-        <text x="515" y="230" font-size="11.5" fill="#334155">Restored Output y (vs. Imperfect Ref x)</text>
+        <text x="422" y="230" font-size="11" fill="#334155">Restored Output y (vs. Imperfect Ref x)</text>
 
         <!-- Bottom Quality Assessment -->
         <rect x="60" y="245" width="700" height="125" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
@@ -88,7 +88,7 @@
         <text x="587" y="297" text-anchor="middle" font-weight="bold" font-size="12" fill="#92400e">Adaptive Naturalness Term N(y)</text>
         <text x="587" y="314" text-anchor="middle" font-size="11" fill="#78350f">A-FINE &lambda;(x,y) (CLIP ViT) &bull; Uni-VERSA-Ext MOS</text>
 
-        <text x="410" y="352" text-anchor="middle" font-weight="bold" font-size="12" fill="#78350f">Outputs: (1) Perceptual Loss for Training   (2) Quality-Aware Data Curation   (3) ITU-T P.808 / 2AFC Alignment</text>
+        <text x="410" y="352" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">Outputs: (1) Perceptual Loss for Training  |  (2) Quality-Aware Data Curation  |  (3) ITU-T P.808 / 2AFC Alignment</text>
 
         <!-- Feedback Arrow -->
         <path d="M 60 310 L 28 310 L 28 158 L 56 158" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
@@ -134,10 +134,10 @@
           <td>Severely degraded reference inputs can still introduce bias through the fidelity term.</td>
         </tr>
         <tr>
-          <td><strong>DMSR &amp; 4D LUT (2022)</strong><br>(Industrial Restoration)</td>
-          <td>Estimates blind degradations dynamically (DMSR) and executes enhancement via context-aware 4D lookup tables.</td>
-          <td>Bridges synthetic-to-real degradation gaps and enables real-time low-power inference on mobile/TV NPUs.</td>
-          <td>Lacks generative hallucination capacity to reconstruct severely destroyed semantic details.</td>
+          <td><strong>Task-Driven Evaluation</strong><br>(Industrial Vision, Yang 2022)</td>
+          <td>Evaluates restoration by measuring accuracy gains in downstream tasks (e.g., anomaly detection, face verification, lane detection) alongside edge hardware cost.</td>
+          <td>Directly reflects real-world system utility in surveillance and autonomous driving under complex mixed degradations.</td>
+          <td>Task-specific; improving machine detection accuracy does not automatically guarantee visually pleasing human perception.</td>
         </tr>
         <tr>
           <td><strong>URGENT 2026</strong><br>(Universal Speech SE &amp; SQA)</td>
@@ -151,7 +151,7 @@
     <h2>4. Real-World Applications</h2>
     <ul>
       <li>
-        <strong>Ultra-High-Definition Displays &amp; Low-Bandwidth Video Streaming:</strong> Network bandwidth constraints often introduce compression artifacts and resolution loss in streaming media; spatiotemporal frequency transformers (FTVSR) and trajectory-aware attention (TTVSR) restore visual details for 4K/8K televisions, while hardware-friendly 4D Lookup Tables (4D LUTs) enable real-time, low-power image enhancement on resource-constrained mobile and TV NPUs (Yang, 2022).
+        <strong>Ultra-High-Definition Displays &amp; Industrial Vision Systems:</strong> Network bandwidth constraints often introduce compression artifacts and resolution loss in streaming media; spatiotemporal frequency transformers (FTVSR) and trajectory-aware attention (TTVSR) restore visual details for 4K/8K televisions, while hardware-friendly 4D Lookup Tables (4D LUTs) enable real-time, low-power enhancement on mobile and TV NPUs. Beyond visual display, restoration directly boosts downstream task accuracy in video surveillance (anomaly detection and face verification) and autonomous driving under foggy or low-light conditions (Yang, 2022).
       </li>
       <li>
         <strong>Automated Quality Control for Generative AI Photography:</strong> Modern smartphone cameras and editing suites rely on diffusion-based enhancers whose outputs often surpass the perceptual quality of noisy or optically imperfect original captures; generalized evaluators like A-FINE enable automated quality benchmarking and perceptual loss optimization without requiring a pristine ground-truth reference (Chen et al., 2025).
@@ -164,28 +164,32 @@
     <h2>5. Curated External Resources</h2>
     <ol>
       <li>
-        <strong>ICASSP 2026 URGENT Speech Enhancement Challenge Portal &amp; Codebases</strong> &mdash; Chenda Li et al. / URGENT Organizers (<em>IEEE ICASSP</em>, Benchmark Dataset &amp; Open-Source Code, 2026). URL: <a href="https://urgent-challenge.github.io/urgent2026/" target="_blank" rel="noopener">https://urgent-challenge.github.io/urgent2026/</a>.
-        <br><em>Concept &amp; Value:</em> Provides PyTorch implementations for discriminative (BSRNN) and generative (FlowSE) speech enhancement alongside Track 2 MOS prediction baselines (Uni-VERSA-Ext), illustrating how data curation and hybrid modeling solve universal audio restoration.
+        <strong>ICASSP 2026 URGENT Speech Enhancement Challenge Portal &amp; Overview Paper</strong> &mdash; Chenda Li et al. / URGENT Organizers (<em>IEEE ICASSP</em>, Benchmark Portal &amp; Paper, 2026). URL: <a href="https://urgent-challenge.github.io/urgent2026/" target="_blank" rel="noopener noreferrer">Challenge Portal</a> | <a href="https://arxiv.org/abs/2601.13531" target="_blank" rel="noopener noreferrer">arXiv Paper</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports universal audio restoration and multi-metric speech evaluation (BSRNN, FlowSE, and Uni-VERSA-Ext MOS prediction). Learners should open this resource to see how real-world speech systems combine objective metrics, data curation, and subjective listening tests.
       </li>
       <li>
-        <strong>A-FINE: Adaptive Fidelity-Naturalness Evaluator &amp; DiffIQA / SRIQA-Bench</strong> &mdash; Du Chen, Tianhe Wu, Kede Ma, and Lei Zhang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Dataset, 2025). URL: <a href="https://tianhewu.github.io/A-FINE-page.github.io/" target="_blank" rel="noopener">https://tianhewu.github.io/A-FINE-page.github.io/</a>.
-        <br><em>Concept &amp; Value:</em> Hosts the A-FINE model code, the 180k-image DiffIQA dataset, and SRIQA-Bench, essential for understanding how generalized FR-IQA relaxes the perfect-reference assumption in the era of diffusion-based restoration.
+        <strong>Toward Generalized Image Quality Assessment: Relaxing the Perfect Reference Quality Assumption (A-FINE)</strong> &mdash; Du Chen, Tianhe Wu, Kede Ma, and Lei Zhang (<em>IEEE/CVF CVPR</em>, Conference Paper, 2025). DOI: <a href="https://doi.org/10.1109/CVPR52734.2025.01189" target="_blank" rel="noopener noreferrer">10.1109/CVPR52734.2025.01189</a> | <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Toward_Generalized_Image_Quality_Assessment_Relaxing_the_Perfect_Reference_Quality_CVPR_2025_paper.pdf" target="_blank" rel="noopener noreferrer">Open Access PDF</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports generalized full-reference IQA (A-FINE), DiffIQA, and SRIQA-Bench. Learners should read this paper to understand why classical metrics fail on diffusion-based enhancers and how adaptive fidelity-naturalness weighting solves the imperfect-reference problem.
       </li>
       <li>
-        <strong>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS &amp; BAPPS)</strong> &mdash; Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Code, 2018). URL: <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank" rel="noopener">https://github.com/richzhang/PerceptualSimilarity</a>.
-        <br><em>Concept &amp; Value:</em> Supplies the official LPIPS metric package and the 484k-judgment BAPPS dataset, demonstrating why pretrained deep feature spaces align with human visual perception far better than PSNR or SSIM.
+        <strong>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS &amp; BAPPS)</strong> &mdash; Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang (<em>IEEE/CVF CVPR</em>, Conference Paper &amp; Official Code, 2018). DOI: <a href="https://doi.org/10.1109/CVPR.2018.00068" target="_blank" rel="noopener noreferrer">10.1109/CVPR.2018.00068</a> | <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank" rel="noopener noreferrer">GitHub Repository</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports deep perceptual similarity (LPIPS) and the 484k-judgment BAPPS dataset. Learners should explore this source for visual examples showing why deep feature distances match human judgment far better than PSNR or SSIM.
       </li>
       <li>
-        <strong>The Perception-Distortion Tradeoff</strong> &mdash; Yochai Blau and Tomer Michaeli (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper, 2018). URL: <a href="https://arxiv.org/abs/1711.06077" target="_blank" rel="noopener">https://arxiv.org/abs/1711.06077</a>.
-        <br><em>Concept &amp; Value:</em> Mathematically proves the fundamental tradeoff between minimizing distortion (MSE/PSNR) and maximizing perceptual quality, providing the theoretical foundation for modern generative restoration and hybrid architectures.
+        <strong>The Perception-Distortion Tradeoff</strong> &mdash; Yochai Blau and Tomer Michaeli (<em>IEEE/CVF CVPR</em>, Conference Paper, 2018). DOI: <a href="https://doi.org/10.1109/CVPR.2018.00652" target="_blank" rel="noopener noreferrer">10.1109/CVPR.2018.00652</a> | <a href="https://arxiv.org/abs/1711.06077" target="_blank" rel="noopener noreferrer">arXiv PDF</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports the fundamental theoretical limitation of distortion metrics. Learners should read this paper to grasp the mathematical proof explaining why minimizing pixel error (MSE/PSNR) inevitably comes at the cost of perceptual sharpness.
       </li>
       <li>
-        <strong>Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM)</strong> &mdash; Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli (<em>IEEE Transactions on Image Processing</em>, Vol. 13, No. 4, pp. 600&ndash;612, Journal Article, 2004). DOI: <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener">10.1109/TIP.2003.819861</a>.
-        <br><em>Concept &amp; Value:</em> Establishes the classic structural similarity paradigm that shifted image quality assessment away from bottom-up pixel error sensitivity toward top-down structural perception.
+        <strong>Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM)</strong> &mdash; Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli (<em>IEEE Transactions on Image Processing</em>, Vol. 13, No. 4, pp. 600&ndash;612, Journal Article, 2004). DOI: <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener noreferrer">10.1109/TIP.2003.819861</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports classic structural similarity (SSIM) versus pixel-wise MSE/PSNR. Learners should consult this foundational paper to examine side-by-side image pairs that share identical MSE scores yet exhibit drastically different visual quality.
       </li>
       <li>
-        <strong>ITU-T Recommendation P.808: Subjective Evaluation of Speech Quality with a Crowdsourcing Approach</strong> &mdash; International Telecommunication Union (Technical Standard, 2018). URL: <a href="https://www.itu.int/rec/T-REC-P.808" target="_blank" rel="noopener">https://www.itu.int/rec/T-REC-P.808</a>.
-        <br><em>Concept &amp; Value:</em> Defines standardized crowdsourced Absolute Category Rating (ACR) and Comparison Category Rating (CCR) protocols used in URGENT 2026 to ground objective quality metrics in reliable human MOS judgments.
+        <strong>ITU-T Recommendation P.808: Subjective Evaluation of Speech Quality with a Crowdsourcing Approach</strong> &mdash; International Telecommunication Union (Technical Standard, 2018). URL: <a href="https://www.itu.int/rec/T-REC-P.808" target="_blank" rel="noopener noreferrer">ITU-T Official Standard</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports standardized crowdsourced ACR/CCR protocols for human Mean Opinion Score (MOS) testing. Learners should review this specification to understand how subjective listening benchmarks are designed to validate automated audio quality metrics.
+      </li>
+      <li>
+        <strong>Rethinking Image and Video Restoration: An Industrial Perspective</strong> &mdash; Huan Yang, Microsoft Research Asia (Featured Article in <em>NCT</em>, September 2022). URL: <a href="https://www.microsoft.com/en-us/research/publication/rethinking-image-and-video-restoration-an-industrial-perspective/" target="_blank" rel="noopener noreferrer">Microsoft Research Publication</a>.
+        <br><em>Concept supported &amp; why read:</em> Supports real-world industrial deployment cases (8K displays, surveillance, autonomous driving) and task-driven evaluation under hardware constraints. Learners should read Sections I&ndash;II to understand the gap between idealized academic benchmarks and complex real-world degradation environments.
       </li>
     </ol>
 
