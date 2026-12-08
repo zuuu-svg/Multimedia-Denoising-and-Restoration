@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>section6-Restoration Quality and Applications | Group 10</title>
+  <title>Section 6: Restoration Quality and Applications | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
   <nav class="navbar">
@@ -20,17 +28,23 @@
   </nav>
 
   <main class="container">
-    <h1>section6-Restoration Quality and Applications</h1>
-    <p><strong>Author:</strong> 游峻愷 (1140460)</p>
+    <h1>Section 6: Restoration Quality and Applications</h1>
+    <p><strong>Author:</strong> 游峻愷 &mdash; Student ID: 1140460</p>
 
     <h2>1. Core Technical Explanation</h2>
-    <p>Signal restoration aims to recover clean visual and audio content from degraded observations, yet evaluating restoration quality requires balancing signal-level accuracy with human perceptual naturalness. Early full-reference metrics such as Mean Squared Error (MSE) and Peak Signal-to-Noise Ratio (PSNR) compute pointwise intensity differences under the assumption of pixel independence. Consequently, they often reward overly smoothed reconstructions while penalizing sharp structural details. To better reflect the Human Visual System (HVS), the Structural Similarity Index (SSIM) compares local luminance, contrast, and structural correlations across sliding windows. Building further on deep neural representations, Learned Perceptual Image Patch Similarity (LPIPS) extracts multi-layer activations from pretrained convolutional networks (such as VGG and AlexNet), demonstrating that channel-normalized deep features align closely with human similarity judgments across both traditional and neural distortions (for foundational degradation processes, see <a href="section1-Multimedia Noise and Degradation.html">Section 1: Multimedia Noise and Degradation</a>).</p>
-    <p>However, as formalized by the Perception-Distortion Tradeoff, minimizing distortion metrics inevitably sacrifices perceptual quality, whereas modern generative models—such as diffusion-based enhancers—synthesize realistic textures that can visually surpass imperfect reference inputs (for generative restoration pipelines, see <a href="section3-AI-Based Image Restoration.html">Section 3: AI-Based Image Restoration</a>). Standard full-reference metrics fail when the reference image itself contains sensor noise, optical blur, or compression artifacts. To relax this perfect-reference assumption, the Adaptive Fidelity-Naturalness Evaluator (A-FINE) formulates generalized quality assessment as an adaptive combination of a fidelity term and a no-reference naturalness prior powered by a CLIP ViT-B/32 backbone. When the reference is cleaner than the restored output, A-FINE behaves like a conventional fidelity metric; when generative restoration improves upon the reference, weighting automatically shifts toward naturalness.</p>
-    <p>In practical deployment, perceptual quality assessment directly guides restoration architectures across multimedia modalities, including <a href="section4-Audio Noise Reduction.html">Section 4: Audio Noise Reduction</a> and <a href="section5-Video Denoising and Restoration.html">Section 5: Video Denoising and Restoration</a>. In industrial image and video restoration, Degradation-guided Meta-restoration (DMSR) estimates unknown degradations on the fly, while context-aware 4D Lookup Tables (4D LUTs) replace heavy matrix multiplications with hardware-friendly quadrilinear interpolation for real-time edge inference. Similarly, the ICASSP 2026 URGENT Challenge shows that universal speech enhancement across seven distortion types and 8–48 kHz sampling rates benefits from hybrid generative-discriminative pipelines (combining BSRNN and FlowSE), quality-aware dataset curation, and perceptual Mean Opinion Score (MOS) prediction via Uni-VERSA-Ext.</p>
+    <p>
+      In multimedia communications, signal restoration aims to invert the spatial degradation process $g(x,y) = (h * f)(x,y) + \eta(x,y)$ introduced in <a href="section1-Multimedia Noise and Degradation.html">Section 1 (Multimedia Noise and Degradation)</a>, yet defining &ldquo;better&rdquo; restoration quality requires balancing signal fidelity against human perceptual naturalness. Traditional full-reference metrics such as Mean Squared Error (MSE) and Peak Signal-to-Noise Ratio (PSNR) compute pointwise intensity differences under an assumption of pixel independence, often rewarding the over-smoothed outputs of classical filters in <a href="section2-Traditional Image Denoising.html">Section 2 (Traditional Image Denoising)</a> while penalizing sharp edges. To better reflect the Human Visual System (HVS), the Structural Similarity Index (SSIM) compares local luminance, contrast, and structural correlation across sliding Gaussian windows. Building further on deep representations, Learned Perceptual Image Patch Similarity (LPIPS) extracts channel-normalized activations from pretrained convolutional networks (such as VGG and AlexNet), demonstrating strong alignment with human similarity judgments across both traditional and neural distortions.
+    </p>
+    <p>
+      <strong>Evaluating Generative Restoration:</strong> As highlighted in <a href="section3-AI-Based Image Restoration.html">Section 3 (AI-Based Image Restoration)</a>, modern deep learning models can hallucinate plausible high-frequency textures, raising a crucial question: are reconstructed details faithful to the scene or artificially distorted? The Perception-Distortion Tradeoff proves mathematically that minimizing pixel distortion sacrifices perceptual realism, whereas diffusion-based enhancers can generate images visually superior to noisy or compressed reference inputs. Because standard full-reference metrics break down when the reference itself is imperfect, the Adaptive Fidelity-Naturalness Evaluator (A-FINE) combines a fidelity term $F(x,y)$ and a CLIP ViT-B/32 naturalness prior $N(y)$ via an adaptive weight $\lambda(x,y) = \exp(k(N(x) - N(y)))$, smoothly shifting emphasis toward naturalness whenever the restored output surpasses the reference.
+    </p>
+    <p>
+      <strong>Cross-Modal Deployment &amp; Speech Quality:</strong> Perceptual quality criteria also govern practical audio and video systems in <a href="section4-Audio Noise Reduction.html">Section 4 (Audio Noise Reduction)</a> and <a href="section5-Video Denoising and Restoration.html">Section 5 (Video Denoising and Restoration)</a>. In industrial visual restoration, Degradation-guided Meta-restoration (DMSR) estimates unknown degradations on the fly, while context-aware 4D Lookup Tables (4D LUTs) replace heavy matrix multiplications with hardware-friendly interpolation for real-time edge inference. Similarly, to balance noise suppression against speech distortion in audio enhancement, the ICASSP 2026 URGENT Challenge integrates hybrid discriminative-generative models (BSRNN and FlowSE), quality-curated training data, and no-reference Mean Opinion Score (MOS) predictors (Uni-VERSA-Ext) calibrated against ITU-T P.808 human listening tests.
+    </p>
 
     <h2>2. Technical Diagram</h2>
     <figure class="diagram">
-      <svg viewBox="0 0 820 390" width="100%" style="max-width: 780px; height: auto; font-family: Arial, sans-serif;" role="img" aria-label="Technical Diagram of Closed-Loop Signal Restoration and Quality Assessment">
+      <svg viewBox="0 0 820 390" width="100%" style="max-width: 780px; height: auto; font-family: Arial, sans-serif;" role="img" aria-label="Closed-Loop Signal Restoration and Quality Assessment Diagram">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -39,7 +53,7 @@
         <!-- Top Input Box -->
         <rect x="60" y="15" width="700" height="58" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
         <text x="410" y="38" text-anchor="middle" font-weight="bold" font-size="14" fill="#0c4a6e">Real-World Degraded Signals (Blind &amp; Multi-Modal Inputs)</text>
-        <text x="410" y="58" text-anchor="middle" font-size="12" fill="#0369a1">Visual: Low-res, haze, low-light, compression  |  Audio: 7 distortions (noise, reverb, packet loss, wind), 8–48 kHz</text>
+        <text x="410" y="58" text-anchor="middle" font-size="12" fill="#0369a1">Visual: Low-res, haze, low-light, compression  |  Audio: 7 distortions (noise, reverb, packet loss, wind), 8&ndash;48 kHz</text>
 
         <line x1="410" y1="73" x2="410" y2="103" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
 
@@ -49,14 +63,14 @@
 
         <rect x="85" y="138" width="305" height="58" rx="6" fill="#ffffff" stroke="#64748b"/>
         <text x="237" y="158" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#1e293b">Discriminative / Regression Path</text>
-        <text x="237" y="176" text-anchor="middle" font-size="11.5" fill="#475569">BSRNN (Speech) • DMSR &amp; 4D LUT (Edge Vision)</text>
+        <text x="237" y="176" text-anchor="middle" font-size="11.5" fill="#475569">BSRNN (Speech) &bull; DMSR &amp; 4D LUT (Edge Vision)</text>
         <text x="237" y="190" text-anchor="middle" font-size="11" fill="#64748b">Preserves structural &amp; linguistic fidelity</text>
 
         <text x="410" y="172" text-anchor="middle" font-weight="bold" font-size="18" fill="#0284c7">+</text>
 
         <rect x="430" y="138" width="305" height="58" rx="6" fill="#ffffff" stroke="#64748b"/>
         <text x="582" y="158" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#1e293b">Generative Prior Path</text>
-        <text x="582" y="176" text-anchor="middle" font-size="11.5" fill="#475569">FlowSE (Speech) • PASD / Diffusion SR (Vision)</text>
+        <text x="582" y="176" text-anchor="middle" font-size="11.5" fill="#475569">FlowSE (Speech) &bull; PASD / Diffusion SR (Vision)</text>
         <text x="582" y="190" text-anchor="middle" font-size="11" fill="#64748b">Synthesizes natural textures (may exceed Ref x)</text>
 
         <line x1="410" y1="210" x2="410" y2="242" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
@@ -68,18 +82,20 @@
 
         <rect x="85" y="278" width="295" height="46" rx="6" fill="#ffffff" stroke="#d97706"/>
         <text x="232" y="297" text-anchor="middle" font-weight="bold" font-size="12" fill="#92400e">Fidelity Term F(x, y)</text>
-        <text x="232" y="314" text-anchor="middle" font-size="11" fill="#78350f">SSIM (2004) • LPIPS (2018) • Intrusive PESQ</text>
+        <text x="232" y="314" text-anchor="middle" font-size="11" fill="#78350f">SSIM (2004) &bull; LPIPS (2018) &bull; Intrusive PESQ</text>
 
         <rect x="440" y="278" width="295" height="46" rx="6" fill="#ffffff" stroke="#d97706"/>
         <text x="587" y="297" text-anchor="middle" font-weight="bold" font-size="12" fill="#92400e">Adaptive Naturalness Term N(y)</text>
-        <text x="587" y="314" text-anchor="middle" font-size="11" fill="#78350f">A-FINE &lambda;(x,y) (CLIP ViT) • Uni-VERSA-Ext MOS</text>
+        <text x="587" y="314" text-anchor="middle" font-size="11" fill="#78350f">A-FINE &lambda;(x,y) (CLIP ViT) &bull; Uni-VERSA-Ext MOS</text>
 
         <text x="410" y="352" text-anchor="middle" font-weight="bold" font-size="12" fill="#78350f">Outputs: (1) Perceptual Loss for Training   (2) Quality-Aware Data Curation   (3) ITU-T P.808 / 2AFC Alignment</text>
 
         <!-- Feedback Arrow -->
         <path d="M 60 310 L 28 310 L 28 158 L 56 158" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
       </svg>
-      <figcaption>Figure 1: Student-created closed-loop diagram illustrating the interaction between hybrid restoration architectures and generalized perceptual quality assessment across visual and audio domains, synthesized from Wang et al. (2004), Zhang et al. (2018), Yang (2022), Chen et al. (2025), and Li et al. (2026).</figcaption>
+      <figcaption>
+        <strong>Figure 1:</strong> Student-created closed-loop diagram illustrating the interaction between hybrid restoration architectures and generalized perceptual quality assessment across visual and audio domains. Conceptual basis synthesized from Wang et al. (2004), Zhang et al. (2018), Yang (2022), Chen et al. (2025), and Li et al. (2026).
+      </figcaption>
     </figure>
 
     <h2>3. Structured Comparison</h2>
@@ -94,39 +110,39 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>MSE / PSNR</strong> (Traditional FR-IQA)</td>
+          <td><strong>MSE / PSNR</strong><br>(Pixel FR-IQA)</td>
           <td>Computes pointwise squared intensity differences between restored and reference pixels.</td>
           <td>Fast computation, clear physical interpretation, and convex optimization properties.</td>
-          <td>Assumes pixel independence; rewards blurry outputs and scores only 34.7% accuracy on generative SR (SRIQA-Bench).</td>
+          <td>Assumes pixel independence; rewards over-smoothed outputs and scores only 34.7% accuracy on generative SR (SRIQA-Bench).</td>
         </tr>
         <tr>
-          <td><strong>SSIM (2004)</strong> (Structural FR-IQA)</td>
+          <td><strong>SSIM (2004)</strong><br>(Structural FR-IQA)</td>
           <td>Evaluates local luminance, contrast, and structural correlations via sliding Gaussian windows.</td>
           <td>Aligns with HVS structural extraction (0.967 correlation with human MOS on JPEG/JPEG2000).</td>
           <td>Sensitive to spatial misalignments and assumes a distortion-free reference image.</td>
         </tr>
         <tr>
-          <td><strong>LPIPS (2018)</strong> (Deep Perceptual FR-IQA)</td>
-          <td>Measures channel-normalized, linearly calibrated L2 distances across pretrained CNN layers.</td>
-          <td>Captures high-level perceptual similarity across traditional and neural artifacts (&rho; = 0.928 with JND).</td>
+          <td><strong>LPIPS (2018)</strong><br>(Deep Perceptual FR-IQA)</td>
+          <td>Measures channel-normalized, linearly calibrated $L_2$ distances across pretrained CNN layers.</td>
+          <td>Captures high-level perceptual similarity across traditional and neural artifacts ($\rho = 0.928$ with JND).</td>
           <td>Symmetric distance formulation fails when generative outputs visually exceed imperfect reference quality.</td>
         </tr>
         <tr>
-          <td><strong>A-FINE (2025)</strong> (Generalized FR-IQA)</td>
-          <td>Uses a CLIP ViT-B/32 backbone to adaptively weight fidelity F(x,y) and naturalness N(y) via &lambda;(x,y).</td>
+          <td><strong>A-FINE (2025)</strong><br>(Generalized FR-IQA)</td>
+          <td>Uses a CLIP ViT-B/32 backbone to adaptively weight fidelity $F(x,y)$ and naturalness $N(y)$ via $\lambda(x,y)$.</td>
           <td>Relaxes the perfect-reference assumption, achieving 83.6% accuracy on standard IQA and 82.4% on SRIQA-Bench.</td>
           <td>Severely degraded reference inputs can still introduce bias through the fidelity term.</td>
         </tr>
         <tr>
-          <td><strong>DMSR &amp; 4D LUT (2022)</strong> (Industrial Restoration)</td>
+          <td><strong>DMSR &amp; 4D LUT (2022)</strong><br>(Industrial Restoration)</td>
           <td>Estimates blind degradations dynamically (DMSR) and executes enhancement via context-aware 4D lookup tables.</td>
           <td>Bridges synthetic-to-real degradation gaps and enables real-time low-power inference on mobile/TV NPUs.</td>
           <td>Lacks generative hallucination capacity to reconstruct severely destroyed semantic details.</td>
         </tr>
         <tr>
-          <td><strong>URGENT 2026</strong> (Universal Speech SE &amp; SQA)</td>
+          <td><strong>URGENT 2026</strong><br>(Universal Speech SE &amp; SQA)</td>
           <td>Combines discriminative (BSRNN) and generative (FlowSE) models with 700h curated data and Uni-VERSA-Ext MOS prediction.</td>
-          <td>Generalizes across 7 distortion types, 8–48 kHz rates, diverse ages/singing, and ITU-T P.808 subjective ratings.</td>
+          <td>Generalizes across 7 distortion types, 8&ndash;48 kHz rates, diverse ages/singing, and ITU-T P.808 subjective ratings.</td>
           <td>Dual-branch generative-discriminative pipelines incur higher computational latency.</td>
         </tr>
       </tbody>
@@ -134,34 +150,65 @@
 
     <h2>4. Real-World Applications</h2>
     <ul>
-      <li><strong>Application 1: Ultra-High-Definition Displays and Low-Bandwidth Video Streaming</strong> — Network bandwidth constraints often introduce compression artifacts and resolution loss in streaming media; spatiotemporal frequency transformers (FTVSR) and trajectory-aware attention (TTVSR) restore visual details for 4K/8K televisions, while hardware-friendly 4D Lookup Tables (4D LUTs) enable real-time, low-power image enhancement on resource-constrained mobile and TV NPUs (Yang, 2022).</li>
-      <li><strong>Application 2: Autonomous Driving and All-Weather Smart Surveillance</strong> — Low-level visual restoration tasks such as deraining, dehazing, low-light enhancement, and deblurring improve image clarity under adverse weather or nighttime conditions, directly boosting downstream high-level computer vision accuracy in autonomous lane detection, traffic sign recognition, and surveillance face verification (Yang, 2022).</li>
-      <li><strong>Application 3: Automated Quality Control for Generative AI Photography</strong> — Modern smartphone cameras and editing suites rely on diffusion-based enhancers whose outputs often surpass the perceptual quality of noisy or optically imperfect original captures; generalized evaluators like A-FINE enable automated quality benchmarking and perceptual loss optimization without requiring a pristine ground-truth reference (Chen et al., 2025).</li>
-      <li><strong>Application 4: Universal Speech Communications and Conferencing QoE Monitoring</strong> — Unified speech enhancement systems modeled after the ICASSP 2026 URGENT framework handle seven simultaneous real-world degradations (wind noise, packet loss, codec artifacts, reverberation, clipping) across 8–48 kHz sampling rates and diverse speaker profiles, while no-reference MOS predictors (Uni-VERSA-Ext) monitor real-time call quality in cloud conferencing platforms (Li et al., 2026).</li>
+      <li>
+        <strong>Ultra-High-Definition Displays &amp; Low-Bandwidth Video Streaming:</strong> Network bandwidth constraints often introduce compression artifacts and resolution loss in streaming media; spatiotemporal frequency transformers (FTVSR) and trajectory-aware attention (TTVSR) restore visual details for 4K/8K televisions, while hardware-friendly 4D Lookup Tables (4D LUTs) enable real-time, low-power image enhancement on resource-constrained mobile and TV NPUs (Yang, 2022).
+      </li>
+      <li>
+        <strong>Automated Quality Control for Generative AI Photography:</strong> Modern smartphone cameras and editing suites rely on diffusion-based enhancers whose outputs often surpass the perceptual quality of noisy or optically imperfect original captures; generalized evaluators like A-FINE enable automated quality benchmarking and perceptual loss optimization without requiring a pristine ground-truth reference (Chen et al., 2025).
+      </li>
+      <li>
+        <strong>Universal Speech Communications &amp; Conferencing QoE Monitoring:</strong> Unified speech enhancement systems modeled after the ICASSP 2026 URGENT framework handle seven simultaneous real-world degradations (wind noise, packet loss, codec artifacts, reverberation, clipping) across 8&ndash;48 kHz sampling rates and diverse speaker profiles, while no-reference MOS predictors (Uni-VERSA-Ext) monitor real-time call quality in cloud conferencing platforms (Li et al., 2026).
+      </li>
     </ul>
 
-    <h2>5. Curated External Resources (At Least 5)</h2>
+    <h2>5. Curated External Resources</h2>
     <ol>
-      <li><strong>ICASSP 2026 URGENT Speech Enhancement Challenge Portal &amp; Codebases</strong> — Chenda Li et al. / URGENT Organizers, Benchmark Dataset &amp; Open-Source Code (2026). URL/DOI: <a href="https://urgent-challenge.github.io/urgent2026/" target="_blank">https://urgent-challenge.github.io/urgent2026/</a>. <em>Concept supported &amp; why read:</em> Provides PyTorch implementations for discriminative (BSRNN) and generative (FlowSE) speech enhancement alongside Track 2 MOS prediction baselines (Uni-VERSA-Ext), illustrating how data curation and hybrid modeling solve universal audio restoration.</li>
-      <li><strong>A-FINE, DiffIQA &amp; SRIQA-Bench Official Project Page</strong> — Du Chen, Tianhe Wu, Kede Ma, and Lei Zhang, Research Paper, Dataset &amp; Code (CVPR 2025). URL/DOI: <a href="https://tianhewu.github.io/A-FINE-page.github.io/" target="_blank">https://tianhewu.github.io/A-FINE-page.github.io/</a>. <em>Concept supported &amp; why read:</em> Hosts the A-FINE model code, the 180k-image DiffIQA dataset, and SRIQA-Bench, essential for understanding how generalized FR-IQA relaxes the perfect-reference assumption in the era of diffusion-based restoration.</li>
-      <li><strong>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS &amp; BAPPS)</strong> — Richard Zhang et al., Research Paper &amp; PyTorch Library (CVPR 2018). URL/DOI: <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank">https://github.com/richzhang/PerceptualSimilarity</a>. <em>Concept supported &amp; why read:</em> Supplies the official LPIPS metric package and the 484k-judgment BAPPS dataset, demonstrating why pretrained deep feature spaces align with human visual perception far better than PSNR or SSIM.</li>
-      <li><strong>The Perception-Distortion Tradeoff</strong> — Yochai Blau and Tomer Michaeli, Theoretical Paper (CVPR 2018). URL/DOI: <a href="https://arxiv.org/abs/1711.06077" target="_blank">https://arxiv.org/abs/1711.06077</a>. <em>Concept supported &amp; why read:</em> Mathematically proves the fundamental tradeoff between minimizing distortion (MSE/PSNR) and maximizing perceptual quality, providing the theoretical foundation for modern generative restoration and hybrid architectures.</li>
-      <li><strong>Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM)</strong> — Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli, Journal Article &amp; LIVE Database (IEEE TIP 2004). URL/DOI: <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank">https://doi.org/10.1109/TIP.2003.819861</a>. <em>Concept supported &amp; why read:</em> Establishes the classic structural similarity paradigm that shifted image quality assessment away from bottom-up pixel error sensitivity toward top-down structural perception.</li>
-      <li><strong>ITU-T Recommendation P.808: Subjective Evaluation of Speech Quality with a Crowdsourcing Approach</strong> — International Telecommunication Union, Technical Standard (2018). URL/DOI: <a href="https://www.itu.int/rec/T-REC-P.808" target="_blank">https://www.itu.int/rec/T-REC-P.808</a>. <em>Concept supported &amp; why read:</em> Defines standardized crowdsourced Absolute Category Rating (ACR) and Comparison Category Rating (CCR) protocols used in URGENT 2026 to ground objective quality metrics in reliable human MOS judgments.</li>
+      <li>
+        <strong>ICASSP 2026 URGENT Speech Enhancement Challenge Portal &amp; Codebases</strong> &mdash; Chenda Li et al. / URGENT Organizers (<em>IEEE ICASSP</em>, Benchmark Dataset &amp; Open-Source Code, 2026). URL: <a href="https://urgent-challenge.github.io/urgent2026/" target="_blank" rel="noopener">https://urgent-challenge.github.io/urgent2026/</a>.
+        <br><em>Concept &amp; Value:</em> Provides PyTorch implementations for discriminative (BSRNN) and generative (FlowSE) speech enhancement alongside Track 2 MOS prediction baselines (Uni-VERSA-Ext), illustrating how data curation and hybrid modeling solve universal audio restoration.
+      </li>
+      <li>
+        <strong>A-FINE: Adaptive Fidelity-Naturalness Evaluator &amp; DiffIQA / SRIQA-Bench</strong> &mdash; Du Chen, Tianhe Wu, Kede Ma, and Lei Zhang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Dataset, 2025). URL: <a href="https://tianhewu.github.io/A-FINE-page.github.io/" target="_blank" rel="noopener">https://tianhewu.github.io/A-FINE-page.github.io/</a>.
+        <br><em>Concept &amp; Value:</em> Hosts the A-FINE model code, the 180k-image DiffIQA dataset, and SRIQA-Bench, essential for understanding how generalized FR-IQA relaxes the perfect-reference assumption in the era of diffusion-based restoration.
+      </li>
+      <li>
+        <strong>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS &amp; BAPPS)</strong> &mdash; Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Code, 2018). URL: <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank" rel="noopener">https://github.com/richzhang/PerceptualSimilarity</a>.
+        <br><em>Concept &amp; Value:</em> Supplies the official LPIPS metric package and the 484k-judgment BAPPS dataset, demonstrating why pretrained deep feature spaces align with human visual perception far better than PSNR or SSIM.
+      </li>
+      <li>
+        <strong>The Perception-Distortion Tradeoff</strong> &mdash; Yochai Blau and Tomer Michaeli (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper, 2018). URL: <a href="https://arxiv.org/abs/1711.06077" target="_blank" rel="noopener">https://arxiv.org/abs/1711.06077</a>.
+        <br><em>Concept &amp; Value:</em> Mathematically proves the fundamental tradeoff between minimizing distortion (MSE/PSNR) and maximizing perceptual quality, providing the theoretical foundation for modern generative restoration and hybrid architectures.
+      </li>
+      <li>
+        <strong>Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM)</strong> &mdash; Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli (<em>IEEE Transactions on Image Processing</em>, Vol. 13, No. 4, pp. 600&ndash;612, Journal Article, 2004). DOI: <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener">10.1109/TIP.2003.819861</a>.
+        <br><em>Concept &amp; Value:</em> Establishes the classic structural similarity paradigm that shifted image quality assessment away from bottom-up pixel error sensitivity toward top-down structural perception.
+      </li>
+      <li>
+        <strong>ITU-T Recommendation P.808: Subjective Evaluation of Speech Quality with a Crowdsourcing Approach</strong> &mdash; International Telecommunication Union (Technical Standard, 2018). URL: <a href="https://www.itu.int/rec/T-REC-P.808" target="_blank" rel="noopener">https://www.itu.int/rec/T-REC-P.808</a>.
+        <br><em>Concept &amp; Value:</em> Defines standardized crowdsourced Absolute Category Rating (ACR) and Comparison Category Rating (CCR) protocols used in URGENT 2026 to ground objective quality metrics in reliable human MOS judgments.
+      </li>
     </ol>
 
     <section class="meta-box">
-      <h3>Learning Reflection &amp; Verification (100-150 Words)</h3>
+      <h3>Learning Reflection &amp; Claim Verification</h3>
       <ul>
-        <li><strong>Key Learning Points:</strong> Signal restoration has evolved from minimizing pixel-wise errors (PSNR) toward balancing structural fidelity and generative naturalness across both vision (A-FINE, 4D LUT) and universal speech enhancement (URGENT 2026 hybrid pipelines and quality-aware data curation).</li>
-        <li><strong>Limitation / Misconception:</strong> A common misconception is that higher PSNR always indicates superior visual or audio quality, or that reference signals are distortion-free. In practice, generative enhancers frequently surpass imperfect references, causing traditional full-reference metrics to fail, while severely degraded references can still introduce bias into A-FINE's fidelity term.</li>
-        <li><strong>Verified Claim:</strong> We verified against Chen et al. (CVPR 2025) that A-FINE achieves 82.4% accuracy on SRIQA-Bench versus SSIM's 37.4%, and confirmed from Li et al. (ICASSP 2026) that curating 700 hours of high-quality speech outperforms uncurated 2,500-hour training data.</li>
+        <li>
+          <strong>Key Learning Points:</strong> Evaluating restoration quality requires moving beyond pixel-wise PSNR toward perceptual metrics that balance structural fidelity with generative naturalness, while using quality predictors to curate training data and guide real-time edge architectures across image, video, and speech modalities.
+        </li>
+        <li>
+          <strong>Common Misconception:</strong> A frequent misconception is that higher PSNR always indicates better visual or audio quality or that reference signals are pristine. In practice, generative enhancers often surpass imperfect references, causing traditional full-reference metrics to fail, whereas severely degraded references can still bias A-FINE&rsquo;s fidelity term.
+        </li>
+        <li>
+          <strong>Verified Claim:</strong> On the generative super-resolution benchmark SRIQA-Bench, A-FINE achieves 82.4% pairwise accuracy compared to 37.4% for SSIM and 34.7% for PSNR (verified in Chen et al., CVPR 2025, Table 3), while curating 700 hours of high-quality speech outperforms 2,500 hours of uncurated data (Li et al., ICASSP 2026, Section 3).
+        </li>
       </ul>
       <h3>AI and Source Use Statement</h3>
-      <p>Large language model assistance (Gemini) was used to synthesize literature themes, structure the comparative table, generate the inline SVG system diagram, and refine English academic phrasing within strict word-count constraints. All technical formulations, quantitative benchmarks (such as A-FINE's 82.4% accuracy on SRIQA-Bench, SSIM's 0.967 MOS correlation, LPIPS's 484k human judgments, and URGENT 2026's 700-hour data curation protocol), and external repository URLs were directly verified against the primary peer-reviewed publications and official challenge documentation cited in Section 5.</p>
+      <p>
+        Generative AI (Gemini) was used to synthesize literature themes, structure the comparative table, generate the inline SVG system diagram, and refine English academic phrasing within strict word-count constraints. All technical formulations, quantitative benchmarks, and external DOIs/URLs were directly verified against the primary peer-reviewed publications and official challenge documentation by 游峻愷 (1140460).
+      </p>
     </section>
   </main>
 
-  <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
+  <footer>Group 10 &bull; Introduction to Multimedia Communications (2026)</footer>
 </body>
 </html>
