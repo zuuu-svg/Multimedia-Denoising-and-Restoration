@@ -4,16 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Section 1: Multimedia Noise and Degradation | Group 10</title>
+  <title>Section 5: Video Denoising and Restoration | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
 <body>
@@ -49,6 +41,7 @@
     <h2>2. Technical Diagram</h2>
     <figure class="diagram">
       <img src="assets/images/sec5/diagram.svg" alt="Workflow diagram: multi-frame input sequence with degradations, temporal alignment and feature propagation via motion compensation and recurrent or field fusion, spatial denoising and detail refinement, restored output frame, and recurrent feedback to t+1.">
+      <figcaption>Figure 1: Spatio-temporal video denoising and restoration pipeline integrating cross-frame alignment or recurrent fusion, spatial detail preservation, and post-processing or refinement (synthesized from Kim et al., 2015; Liu et al., 2021; Chan et al., 2022; Maggioni et al., 2021; Chen et al., 2024).</figcaption>
     </figure>
 
     <h2>3. Structured Comparison</h2>
@@ -152,7 +145,7 @@
     </ol>
 
     <section class="meta-box">
-      <h3>Learning Reflection &amp; Verification</h3>
+      <h3>Learning Reflection &amp; Verification (100-150 Words)</h3>
       <ul>
         <li><strong>Key Learning Points:</strong> Leveraging temporal correlation reduces flicker and noise while alignment, recurrent states, and conditional latents preserve motion and fine textures across all five studies.</li>
         <li><strong>Limitation / Misconception:</strong> Frame averaging or flow alignment is not a cure-all because occlusion, heavy rain/snow, or severe degradation still challenge recovery.</li>
