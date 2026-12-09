@@ -144,16 +144,17 @@
       </li>
     </ol>
 
-    <section class="meta-box">
-      <h3>Learning Reflection &amp; Verification (100-150 Words)</h3>
+        <section class="meta-box">
+      <h3>Learning Reflection &amp; Verification</h3>
       <ul>
-        <li><strong>Key Learning Points:</strong> Leveraging temporal correlation reduces flicker and noise while alignment, recurrent states, and conditional latents preserve motion and fine textures across all five studies.</li>
-        <li><strong>Limitation / Misconception:</strong> Frame averaging or flow alignment is not a cure-all because occlusion, heavy rain/snow, or severe degradation still challenge recovery.</li>
-        <li><strong>Verified Claim:</strong> EMVD denoises 720p in 36 ms (~30 fps) at 5.38 GFLOPs on a Huawei P40 Pro, BasicVSR++ reaches 32.39 dB on REDS4 with 7.3M parameters, and Kim et al. achieve 37.77 dB mean PSNR across nine synthetic rainy videos.</li>
+        <li><strong>Key Learning Points:</strong> Video restoration relies on temporal correlation across frames to cut noise and flicker while keeping motion smooth. Pairing spatial detail preservation with motion alignment, recurrent states, low-rank modeling, or conditional latents helps handle moving objects and weather artifacts without losing sharpness.</li>
+        <li><strong>Limitation / Misconception:</strong> Simple frame averaging or optical flow alignment is not a universal fix. Fast motion, occlusion, heavy rain or snow, and severe degradation can still cause ghosting, blur, or incomplete recovery.</li>
+        <li><strong>Verified Claim:</strong> Across the five papers, EMVD processes 720p video in 36 ms (~30 fps) at 5.38 GFLOPs on a Huawei P40 Pro, BasicVSR++ reaches 32.39 dB on REDS4 with 7.3M parameters, and Kim et al. report 37.77 dB average PSNR on nine synthetic rainy sequences.</li>
       </ul>
       <h3>AI and Source Use Statement</h3>
       <p>I used Google Gemini to organize paper materials, assist in drafting the outline, review the content for errors, and create the diagram. I checked the bibliographic details, DOIs, and links of all five IEEE references against the publisher pages, and verified each claim against the cited paper's abstract or text to ensure accuracy.</p>
     </section>
+
   </main>
 
   <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
