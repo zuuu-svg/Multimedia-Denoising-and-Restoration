@@ -3,78 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Section X: [Page Title] | Group 10</title>
+  <title>Resource Library | Group 10</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <nav class="navbar">
     <a href="index.html">Home</a>
-    <a href="section1-Multimedia Noise and Degradation.html">1. Noise & Degradation</a>
+    <a href="section1-Multimedia Noise and Degradation.html">1. Noise &amp; Degradation</a>
     <a href="section2-Traditional Image Denoising.html">2. Traditional Denoising</a>
-    <a href="section3-AI-Based Image Restoration.html" class="active">3. AI Restoration</a>
+    <a href="section3-AI-Based Image Restoration.html">3. AI Restoration</a>
     <a href="section4-Audio Noise Reduction.html">4. Audio Denoising</a>
     <a href="section5-Video Denoising and Restoration.html">5. Video Restoration</a>
-    <a href="section6-Restoration Quality and Applications.html">6. Quality & Apps</a>
-    <a href="resources.html">Resource Library</a>
+    <a href="section6-Restoration Quality and Applications.html">6. Quality &amp; Apps</a>
+    <a href="resources.html" class="active">Resource Library</a>
     <a href="contributions.html">Team Contributions</a>
   </nav>
 
   <main class="container">
-    <h1>Section X: [Page Title]</h1>
-    <p><strong>Author:</strong> [Student Name] ([Student ID])</p>
+    <h1>Master Resource Library</h1>
+    <p>
+      This centralized bibliography compiles all peer-reviewed papers, textbooks, technical standards, and official software manuals cited across Sections 1 through 6 of Group 10's Multimedia Denoising and Restoration project.
+    </p>
 
-    <h2>1. Core Technical Explanation</h2>
-    <p>[Write 300-450 words explaining core concepts in your own words. Include at least two contextual links to teammates' pages, e.g., see <a href="section1-noise.html">Section 1</a> for noise models.]</p>
-
-    <h2>2. Technical Diagram</h2>
-    <figure class="diagram">
-      <img src="assets/images/secX/diagram.png" alt="Technical Diagram">
-      <figcaption>Figure 1: [Student-created diagram description and source credit].</figcaption>
-    </figure>
-
-    <h2>3. Structured Comparison</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Method / Aspect</th>
-          <th>Mechanism</th>
-          <th>Strengths</th>
-          <th>Limitations</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>[Item 1]</td>
-          <td>[...]</td>
-          <td>[...]</td>
-          <td>[...]</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>4. Real-World Applications</h2>
-    <ul>
-      <li><strong>Application 1:</strong> [Specific case supported by citation].</li>
-      <li><strong>Application 2:</strong> [Specific case supported by citation].</li>
-    </ul>
-
-    <h2>5. Curated External Resources (At Least 5)</h2>
+    <h2>Section 1: Multimedia Noise and Degradation</h2>
     <ol>
-      <li><strong>[Title]</strong> — [Author/Org], [Resource Type, Year]. URL/DOI: <a href="#" target="_blank">[Link]</a>. <em>Concept supported & why read:</em> [Annotation].</li>
+      <li>
+        <strong>Digital Image Processing (4th Edition)</strong> &mdash; Rafael C. Gonzalez and Richard E. Woods (<em>Pearson</em>, Textbook, 2018). ISBN: <code>978-0-13-335672-4</code>.
+        <br><em>Concept &amp; Value:</em> Establishes the spatial and frequency-domain degradation models and classical statistical noise distributions (Gaussian, Rayleigh, Erlang, Exponential, Uniform, and Impulse).
+      </li>
+      <li>
+        <strong>Image Restoration Lecture Notes (Chapter 5)</strong> &mdash; Tianjin University School of Computer Science and Technology (Academic Lecture Slides, 2008). URL: <a href="https://cic.tju.edu.cn/faculty/hyh/imageanalysis/Chapter5.pdf" target="_blank" rel="noopener">https://cic.tju.edu.cn/faculty/hyh/imageanalysis/Chapter5.pdf</a>.
+        <br><em>Concept &amp; Value:</em> Visualizes probability density functions of spatial noise models and periodic frequency-domain noise estimation.
+      </li>
+      <li>
+        <strong>EMVA Standard 1288: Standard for Characterization of Image Sensors and Cameras (Release 4.0 Linear)</strong> &mdash; European Machine Vision Association (Technical Standard, 2021). URL: <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf" target="_blank" rel="noopener">https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf</a>.
+        <br><em>Concept &amp; Value:</em> Industry metrology standard defining physical camera sensor noise components, including photon shot noise, dark current noise, readout noise, and quantization variance.
+      </li>
+      <li>
+        <strong>Compression Artifacts Reduction by a Deep Convolutional Network (ARCNN)</strong> &mdash; Chao Dong, Yubin Deng, Chen Change Loy, and Xiaoou Tang (<em>IEEE ICCV</em>, Conference Paper, 2015). URL: <a href="https://arxiv.org/abs/1504.06993" target="_blank" rel="noopener">https://arxiv.org/abs/1504.06993</a>.
+        <br><em>Concept &amp; Value:</em> Explains how lossy JPEG compression introduces blocking and ringing artifacts and how learning-based models suppress compression distortions.
+      </li>
+      <li>
+        <strong>Handheld Mobile Photography in Very Low Light</strong> &mdash; Orly Liba et al. (<em>ACM Transactions on Graphics [TOG]</em>, Vol. 38, No. 6, Article 164, Journal Article, 2019). DOI: <a href="https://doi.org/10.1145/3355089.3356508" target="_blank" rel="noopener">10.1145/3355089.3356508</a>.
+        <br><em>Concept &amp; Value:</em> Real-world engineering case study analyzing photon shot noise and read noise dominance in extreme low-light smartphone burst photography.
+      </li>
+      <li>
+        <strong>The Rician Distribution of Noisy MRI Data</strong> &mdash; Hákon Gudbjartsson and Samuel Patz (<em>Magnetic Resonance in Medicine</em>, Vol. 34, No. 6, pp. 910–914, Journal Article, 1995). DOI: <a href="https://doi.org/10.1002/mrm.1910340618" target="_blank" rel="noopener">10.1002/mrm.1910340618</a>.
+        <br><em>Concept &amp; Value:</em> Foundational medical imaging paper proving that magnitude MRI noise follows a Rician distribution rather than a zero-mean Gaussian distribution in low-SNR regions.
+      </li>
     </ol>
 
-    <section class="meta-box">
-      <h3>Learning Reflection & Verification (100-150 Words)</h3>
-      <ul>
-        <li><strong>Key Learning Points:</strong> [...]</li>
-        <li><strong>Limitation / Misconception:</strong> [...]</li>
-        <li><strong>Verified Claim:</strong> [...]</li>
-      </ul>
-      <h3>AI and Source Use Statement</h3>
-      <p>[Describe which AI tools were used and how all technical claims and links were verified against primary sources.]</p>
-    </section>
-  </main>
+    <h2>Section 2: Traditional Image Denoising</h2>
+    <ol>
+      <li>
+        <strong>Bilateral Filtering for Gray and Color Images</strong> &mdash; Carlo Tomasi and Roberto Manduchi (<em>IEEE International Conference on Computer Vision [ICCV]</em>, pp. 839–846, Conference Paper, 1998). DOI: <a href="https://doi.org/10.1109/ICCV.1998.710815" target="_blank" rel="noopener">10.1109/ICCV.1998.710815</a>.
+        <br><em>Concept &amp; Value:</em> Introduces edge-preserving smoothing by combining spatial proximity with photometric intensity similarity weights.
+      </li>
+      <li>
+        <strong>A Non-Local Algorithm for Image Denoising</strong> &mdash; Antoni Buades, Bartomeu Coll, and Jean-Michel Morel (<em>IEEE CVPR</em>, Vol. 2, pp. 60–65, Conference Paper, 2005). DOI: <a href="https://doi.org/10.1109/CVPR.2005.38" target="_blank" rel="noopener">10.1109/CVPR.2005.38</a>.
+        <br><em>Concept &amp; Value:</em> Demonstrates how exploiting self-similar texture patches across the entire image preserves fine repetitive structures better than local spatial filters.
+      </li>
+      <li>
+        <strong>Image Denoising by Sparse 3-D Transform-Domain Collaborative Filtering (BM3D)</strong> &mdash; Kostadin Dabov, Alessandro Foi, Vladimir Katkovnik, and Karen Egiazarian (<em>IEEE Transactions on Image Processing</em>, Vol. 16, No. 8, pp. 2080–2095, Journal Article, 2007). DOI: <a href="https://doi.org/10.1109/TIP.2007.901238" target="_blank" rel="noopener">10.1109/TIP.2007.901238</a>.
+        <br><em>Concept &amp; Value:</em> Benchmark non-deep-learning denoising algorithm grouping similar 2D patches into 3D arrays for collaborative transform-domain shrinkage.
+      </li>
+      <li>
+        <strong>OpenCV Documentation: Image Smoothing &amp; Denoising</strong> &mdash; OpenCV Team (Technical Documentation, 2026). URL: <a href="https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html</a>.
+        <br><em>Concept &amp; Value:</em> Practical implementation reference comparing kernel behavior and computational trade-offs for Mean, Gaussian, Median, and Bilateral filters.
+      </li>
+      <li>
+        <strong>Digital Image Processing (4th Edition, Chapter 5: Restoration &amp; Reconstruction)</strong> &mdash; Rafael C. Gonzalez and Richard E. Woods (<em>Pearson</em>, Textbook, 2018). ISBN: <code>978-0-13-335672-4</code>.
+        <br><em>Concept &amp; Value:</em> Mathematical formulation of spatial order-statistic filters (Median, Max/Min, Alpha-trimmed mean) for impulse and mixed noise removal.
+      </li>
+    </ol>
 
-  <footer>Group 10 • Introduction to Multimedia Communications (2026)</footer>
-</body>
-</html>
+    <h2>Section 3: AI-Based Image Restoration</h2>
+    <ol>
+      <li>
+        <strong>Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising (DnCNN)</strong> &mdash; Kai Zhang, Wangmeng Zuo, Yunjin Chen, Deyu Meng, and Lei Zhang (<em>IEEE Transactions on Image Processing</em>, Vol. 26, No. 7, pp. 3142–3155, Journal Article, 2017). DOI: <a href="https://doi.org/10.1109/TIP.2017.2662206" target="_blank" rel="noopener">10.1109/TIP.2017.2662206</a>.
+        <br><em>Concept &amp; Value:</em> Establishes residual learning with batch normalization to predict latent noise maps directly, accelerating convergence and improving denoising accuracy.
+      </li>
+      <li>
+        <strong>SwinIR: Image Restoration Using Swin Transformer</strong> &mdash; Jingyun Liang, Jiezhang Cao, Guolei Sun, Kai Zhang, Luc Van Gool, and Radu Timofte (<em>IEEE/CVF ICCV Workshops</em>, pp. 1833–1844, Conference Paper, 2021). DOI: <a href="https://doi.org/10.1109/ICCVW54120.2021.00210" target="_blank" rel="noopener">10.1109/ICCVW54120.2021.00210</a>.
+        <br><em>Concept &amp; Value:</em> Applies shifted-window self-attention to image denoising, JPEG artifact reduction, and super-resolution, capturing long-range dependencies beyond local CNN receptive fields.
+      </li>
+      <li>
+        <strong>Restormer: Efficient Transformer for High-Resolution Image Restoration</strong> &mdash; Syed Waqas Zamir, Aditya Arora, Salman Khan, Munawar Hayat, Fahad Shahbaz Khan, and Ming-Hsuan Yang (<em>IEEE/CVF CVPR</em>, pp. 5728–5739, Conference Paper, 2022). DOI: <a href="https://doi.org/10.1109/CVPR52688.2022.00564" target="_blank" rel="noopener">10.1109/CVPR52688.2022.00564</a>.
+        <br><em>Concept &amp; Value:</em> Proposes multi-Dconv head transposed attention with linear complexity, scaling Transformer restoration to high-resolution deblurring and denoising tasks.
+      </li>
+      <li>
+        <strong>Learning a Deep Convolutional Network for Image Super-Resolution (SRCNN)</strong> &mdash; Chao Dong, Chen Change Loy, Kaiming He, and Xiaoou Tang (<em>ECCV / IEEE TPAMI</em>, Journal Article, 2016). DOI: <a href="https://doi.org/10.1109/TPAMI.2015.2439281" target="_blank" rel="noopener">10.1109/TPAMI.2015.2439281</a>.
+        <br><em>Concept &amp; Value:</em> Pioneering end-to-end CNN mapping low-resolution bicubic inputs to high-resolution images, bridging traditional sparse coding with deep learning.
+      </li>
+      <li>
+        <strong>Deep Multi-Scale Convolutional Neural Network for Dynamic Scene Deblurring (DeepDeblur)</strong> &mdash; Seungjun Nah, Tae Hyun Kim, and Kyoung Mu Lee (<em>IEEE/CVF CVPR</em>, pp. 3883–3891, Conference Paper, 2017). DOI: <a href="https://doi.org/10.1109/CVPR.2017.35" target="_blank" rel="noopener">10.1109/CVPR.2017.35</a>.
+        <br><em>Concept &amp; Value:</em> Demonstrates
