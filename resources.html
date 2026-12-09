@@ -97,4 +97,63 @@
       </li>
       <li>
         <strong>Deep Multi-Scale Convolutional Neural Network for Dynamic Scene Deblurring (DeepDeblur)</strong> &mdash; Seungjun Nah, Tae Hyun Kim, and Kyoung Mu Lee (<em>IEEE/CVF CVPR</em>, pp. 3883–3891, Conference Paper, 2017). DOI: <a href="https://doi.org/10.1109/CVPR.2017.35" target="_blank" rel="noopener">10.1109/CVPR.2017.35</a>.
-        <br><em>Concept &amp; Value:</em> Demonstrates
+        <br><em>Concept &amp; Value:</em> Demonstrates coarse-to-fine multi-scale residual learning to restore sharp images from non-uniform dynamic motion blur without explicit blur kernel estimation.
+      </li>
+    </ol>
+
+    <h2>Section 5: Video Denoising and Restoration</h2>
+    <ol>
+      <li>
+        <strong>Using Conditional Video Compressors for Image Restoration</strong> &mdash; Yi-Hsin Chen, Yen-Kuan Ho, Ting-Han Lin, Wen-Hsiao Peng, and Ching-Chun Huang (<em>2024 33rd Wireless and Optical Communications Conference [WOCC]</em>, Conference Paper, 2024). DOI: <a href="https://ieeexplore.ieee.org/abstract/document/10786066" target="_blank" rel="noopener">10.1109/WOCC61718.2024.10786066</a>.
+        <br><em>Concept &amp; Value:</em> Adapts a conditional video compression CVAE framework to image restoration using low-quality image conditioning and content/kernel latents to reduce prior-sampling mismatch in deblurring and denoising.
+      </li>
+      <li>
+        <strong>Video Deraining and Desnowing Using Temporal Correlation and Low-Rank Matrix Completion</strong> &mdash; Jin-Hwan Kim, Jae-Young Sim, and Chang-Su Kim (<em>IEEE Transactions on Image Processing</em>, Vol. 24, No. 9, pp. 2658–2670, Journal Article, September 2015). DOI: <a href="https://ieeexplore.ieee.org/abstract/document/7101234" target="_blank" rel="noopener">10.1109/TIP.2015.2428933</a>.
+        <br><em>Concept &amp; Value:</em> Demonstrates classical motion-compensated rain/snow detection, sparse-coding and SVM outlier filtering, and EM low-rank matrix completion for monocular and stereo video restoration.
+      </li>
+      <li>
+        <strong>Spatial-Temporal Correlation Learning for Real-Time Video Deinterlacing</strong> &mdash; Yuqing Liu, Xinfeng Zhang, Shanshe Wang, Siwei Ma, and Wen Gao (<em>2021 IEEE International Conference on Multimedia and Expo [ICME]</em>, Conference Paper, 2021). DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9428121" target="_blank" rel="noopener">10.1109/ICME51207.2021.9428121</a>.
+        <br><em>Concept &amp; Value:</em> Explores intra-frame spatial and temporal correlation between interlaced fields using deformable alignment and channel attention to suppress jaggies and jitter in real time.
+      </li>
+      <li>
+        <strong>BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment</strong> &mdash; Kelvin C.K. Chan, Shangchen Zhou, Xiangyu Xu, and Chen Change Loy (<em>2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, pp. 5962–5971, Conference Paper, 2022). DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9879156" target="_blank" rel="noopener">10.1109/CVPR52688.2022.00588</a>.
+        <br><em>Concept &amp; Value:</em> Introduces second-order grid propagation and flow-guided deformable alignment to improve long-range temporal aggregation, occlusion handling, and frame-to-frame consistency.
+      </li>
+      <li>
+        <strong>Efficient Multi-Stage Video Denoising with Recurrent Spatio-Temporal Fusion</strong> &mdash; Matteo Maggioni, Yibin Huang, Cheng Li, Shuai Xiao, Zhongqian Fu, and Fenglong Song (<em>2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, pp. 3465–3474, Conference Paper, 2021). DOI: <a href="https://ieeexplore.ieee.org/abstract/document/9578436" target="_blank" rel="noopener">10.1109/CVPR46437.2021.00347</a>.
+        <br><em>Concept &amp; Value:</em> Combines invertible color and frequency transforms with recurrent temporal fusion, denoising, and refinement to achieve high-ISO video denoising at low complexity and mobile real-time speed.
+      </li>
+    </ol>
+
+    <h2>Section 6: Restoration Quality and Applications</h2>
+    <ol>
+      <li>
+        <strong>ICASSP 2026 URGENT Speech Enhancement Challenge Portal &amp; Codebases</strong> &mdash; Chenda Li et al. / URGENT Organizers (<em>IEEE ICASSP</em>, Benchmark Dataset &amp; Open-Source Code, 2026). URL: <a href="https://urgent-challenge.github.io/urgent2026/" target="_blank" rel="noopener">https://urgent-challenge.github.io/urgent2026/</a>.
+        <br><em>Concept &amp; Value:</em> Provides PyTorch implementations for discriminative (BSRNN) and generative (FlowSE) speech enhancement alongside Track 2 MOS prediction baselines (Uni-VERSA-Ext), illustrating how data curation and hybrid modeling solve universal audio restoration.
+      </li>
+      <li>
+        <strong>A-FINE: Adaptive Fidelity-Naturalness Evaluator &amp; DiffIQA / SRIQA-Bench</strong> &mdash; Du Chen, Tianhe Wu, Kede Ma, and Lei Zhang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Dataset, 2025). URL: <a href="https://tianhewu.github.io/A-FINE-page.github.io/" target="_blank" rel="noopener">https://tianhewu.github.io/A-FINE-page.github.io/</a>.
+        <br><em>Concept &amp; Value:</em> Hosts the A-FINE model code, the 180k-image DiffIQA dataset, and SRIQA-Bench, essential for understanding how generalized FR-IQA relaxes the perfect-reference assumption in the era of diffusion-based restoration.
+      </li>
+      <li>
+        <strong>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS &amp; BAPPS)</strong> &mdash; Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper &amp; Code, 2018). URL: <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank" rel="noopener">https://github.com/richzhang/PerceptualSimilarity</a>.
+        <br><em>Concept &amp; Value:</em> Supplies the official LPIPS metric package and the 484k-judgment BAPPS dataset, demonstrating why pretrained deep feature spaces align with human visual perception far better than PSNR or SSIM.
+      </li>
+      <li>
+        <strong>The Perception-Distortion Tradeoff</strong> &mdash; Yochai Blau and Tomer Michaeli (<em>IEEE/CVF Conference on Computer Vision and Pattern Recognition [CVPR]</em>, Conference Paper, 2018). URL: <a href="https://arxiv.org/abs/1711.06077" target="_blank" rel="noopener">https://arxiv.org/abs/1711.06077</a>.
+        <br><em>Concept &amp; Value:</em> Mathematically proves the fundamental tradeoff between minimizing distortion (MSE/PSNR) and maximizing perceptual quality, providing the theoretical foundation for modern generative restoration and hybrid architectures.
+      </li>
+      <li>
+        <strong>Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM)</strong> &mdash; Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli (<em>IEEE Transactions on Image Processing</em>, Vol. 13, No. 4, pp. 600–612, Journal Article, 2004). DOI: <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener">10.1109/TIP.2003.819861</a> | PDF: <a href="https://www.cns.nyu.edu/pub/lcv/wang03-preprint.pdf" target="_blank" rel="noopener">NYU Author Preprint</a>.
+        <br><em>Concept &amp; Value:</em> Establishes the classic structural similarity paradigm that shifted image quality assessment away from bottom-up pixel error sensitivity toward top-down structural perception.
+      </li>
+      <li>
+        <strong>Rethinking Image and Video Restoration: An Industrial Perspective</strong> &mdash; Huan Yang, Microsoft Research Asia (Featured Article in <em>IEEE CTSoc News on Consumer Technology [NCT]</em>, pp. 7–12, September 2022). URL: <a href="https://ctsoc.ieee.org/images/CTSOC-NCT-2022-09-FA.pdf" target="_blank" rel="noopener">https://ctsoc.ieee.org/images/CTSOC-NCT-2022-09-FA.pdf</a>.
+        <br><em>Concept &amp; Value:</em> Supports real-world industrial deployment cases (8K displays, surveillance, autonomous driving) and task-driven evaluation under hardware constraints, clarifying the gap between idealized academic benchmarks and complex real-world degradation environments.
+      </li>
+    </ol>
+  </main>
+
+  <footer>Group 10 &bull; Introduction to Multimedia Communications (2026)</footer>
+</body>
+</html>
