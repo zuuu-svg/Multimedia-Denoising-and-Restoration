@@ -144,16 +144,18 @@
       </li>
     </ol>
 
-        <section class="meta-box">
+      <section class="meta-box">
       <h3>Learning Reflection &amp; Verification</h3>
       <ul>
-        <li><strong>Key Learning Points:</strong> Video restoration relies on temporal correlation across frames to cut noise and flicker while keeping motion smooth. Pairing spatial detail preservation with motion alignment, recurrent states, low-rank modeling, or conditional latents helps handle moving objects and weather artifacts without losing sharpness.</li>
-        <li><strong>Limitation / Misconception:</strong> Simple frame averaging or optical flow alignment is not a universal fix. Fast motion, occlusion, heavy rain or snow, and severe degradation can still cause ghosting, blur, or incomplete recovery.</li>
-        <li><strong>Verified Claim:</strong> Across the five papers, EMVD processes 720p video in 36 ms (~30 fps) at 5.38 GFLOPs on a Huawei P40 Pro, BasicVSR++ reaches 32.39 dB on REDS4 with 7.3M parameters, and Kim et al. report 37.77 dB average PSNR on nine synthetic rainy sequences.</li>
+        <li><strong>Key Learning Points:</strong> Video restoration requires balancing spatial detail preservation with temporal consistency across frames. Relying on single-frame denoising often introduces flicker as noise and detail fluctuate over time, whereas coupling motion alignment, recurrent feature propagation, low-rank/sparse priors, or conditional latents helps maintain sharp textures and smooth motion across varying degradations.</li>
+        <li><strong>Architectural Trade-Offs &amp; Design Insights:</strong> Comparing the five works highlights how different paradigms address distinct bottlenecks: classical low-rank/sparse modeling and deinterlacing leverage explicit structural or field correlations, flow-guided deformable alignment and second-order propagation (BasicVSR++) strengthen long-range temporal fusion, recurrent multi-stage fusion in a learned invertible transform domain (EMVD) favors real-time mobile efficiency, and conditional video compression backbones (CVAE) adapt generative/latent priors for restoration.</li>
+        <li><strong>Limitation / Misconception:</strong> Simple frame averaging or optical flow alignment is not a universal fix. Fast motion, severe occlusion, heavy rain or snow, and extreme degradation can still cause ghosting, motion blur, error accumulation, or incomplete recovery.</li>
+        <li><strong>Verification &amp; Source-Checking Practice:</strong> Cross-checking paper claims against official abstracts and metrics prevents overstating a method's scope—for instance, distinguishing super-resolution/restoration benchmarks from general denoising or noting hardware/dataset conditions when citing quantitative results. Across the five papers, EMVD processes 720p video in 36 ms (~30 fps) at 5.38 GFLOPs on a Huawei P40 Pro, BasicVSR++ reaches 32.39 dB on REDS4 with 7.3M parameters, and Kim et al. report 37.77 dB average PSNR on nine synthetic rainy sequences.</li>
       </ul>
       <h3>AI and Source Use Statement</h3>
       <p>I used Google Gemini to organize paper materials, assist in drafting the outline, review the content for errors, and create the diagram. I checked the bibliographic details, DOIs, and links of all five IEEE references against the publisher pages, and verified each claim against the cited paper's abstract or text to ensure accuracy.</p>
     </section>
+
 
   </main>
 
