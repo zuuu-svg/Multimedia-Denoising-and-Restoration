@@ -47,7 +47,7 @@
   </defs>
 
   
-  <text x="600" y="34" class="diagram-title">Spatio-Temporal Video Denoising &amp; Restoration Pipeline</text>
+  <text x="600" y="34" class="diagram-title">Spatial-Temporal Video Denoising &amp; Restoration Pipeline</text>
 
   
   <path d="M 1075 125 L 1075 62 L 420 62 L 420 112" class="feedback-line" />
